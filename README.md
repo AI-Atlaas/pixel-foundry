@@ -36,7 +36,7 @@ Add `class="dark"` to `<html>` for dark mode.
 - **Adjustable geometry:** border width, shadow depth and control density are system-wide tokens.
 - **Runtime theming** with `applyTheme()`, or static CSS files with no JavaScript.
 - **shadcn-compatible tokens** (`--background`, `--primary`, …), so shadcn components pick up the palette too.
-- **Self-hosted open fonts** (Pixelify Sans and IBM Plex Mono) and **Pixelarticons** icons.
+- **Self-hosted open fonts** (Pixelify Sans and IBM Plex Mono, plus Geist Pixel and Geist Mono for Night Garden) and **Pixelarticons** icons.
 - **Typed:** every component prop, icon name and theme setting has a TypeScript type.
 
 ![The five palettes, each shown as a light card with a dark card layered on top](docs/.gitbook/assets/palettes.png)
@@ -77,4 +77,4 @@ See [Development](docs/contributing/development.md) for adding components, editi
 
 ## License
 
-[MIT](LICENSE). Icons from [Pixelarticons](https://pixelarticons.com) (MIT). Fonts: Pixelify Sans and IBM Plex Mono (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
+[MIT](LICENSE). Icons from [Pixelarticons](https://pixelarticons.com) (MIT). Fonts: Pixelify Sans, IBM Plex Mono, Geist Pixel and Geist Mono (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).

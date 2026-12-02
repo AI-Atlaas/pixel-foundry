@@ -81,7 +81,7 @@ body {
 
 * `body`: background, text color, base font size (16px desktop, 14px mobile), and the pixel arrow cursor.
 * Pixel cursors on links, buttons, text fields and disabled controls.
-* `@font-face` for **Pixelify Sans** and **IBM Plex Mono**.
+* `@font-face` for **Pixelify Sans**, **IBM Plex Mono**, **Geist Pixel** and **Geist Mono**. Browsers only download the ones your palette uses.
 
 To keep your own body styles, import your stylesheet **after** Pixel Foundry's.
 
