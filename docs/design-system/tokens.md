@@ -42,8 +42,8 @@ See [Palettes](palettes.md) for the values in each theme.
 
 | Token | Default |
 | --- | --- |
-| `--font-pixel` | `"Pixelify Sans", monospace` |
-| `--font-body` | `"IBM Plex Mono", monospace` |
+| `--font-pixel` | `"Pixelify Sans", monospace` (Night Garden: `"Geist Pixel", "Pixelify Sans", monospace`) |
+| `--font-body` | `"IBM Plex Mono", monospace` (Night Garden: `"Geist Mono", "IBM Plex Mono", monospace`) |
 | `--desktop-font-size` | `16px` |
 | `--mobile-font-size` | `14px` (below 760px) |
 | `--text-base` | Body size, follows the two values above |

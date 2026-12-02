@@ -4,6 +4,17 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Added**
+
+* Bundled **Geist Pixel** and **Geist Mono** fonts (SIL OFL 1.1), about 40 KB together.
+* Palettes can set their own fonts. In code, a preset takes optional `fontPixel` and `fontBody`, and the `Preset` type is exported.
+
+**Changed**
+
+* **Night Garden** uses Geist Pixel for headings and display text, and Geist Mono for body text and controls. The other palettes keep Pixelify Sans and IBM Plex Mono.
+
 ## 0.3.0 (2026-11-27)
 
 **Changed**

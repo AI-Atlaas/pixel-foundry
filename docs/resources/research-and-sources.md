@@ -38,6 +38,7 @@ This comparison covers architecture and design vocabulary. It doesn't rank the l
 | UI icons | [Pixelarticons](https://pixelarticons.com) by Gerrit Halfmann | MIT |
 | Display font | [Pixelify Sans](https://github.com/eifetx/Pixelify-Sans) | SIL OFL 1.1 |
 | Body font | [IBM Plex Mono](https://github.com/IBM/plex) | SIL OFL 1.1 |
+| Night Garden fonts | [Geist Pixel and Geist Mono](https://github.com/vercel/geist-font) | SIL OFL 1.1 |
 | Cursors | Original to Pixel Foundry | MIT (this project) |
 
 See [Fonts](fonts.md), [Icon pack](icon-pack.md) and [License & credits](license.md).

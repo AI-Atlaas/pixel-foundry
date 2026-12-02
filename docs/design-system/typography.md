@@ -6,12 +6,12 @@ description: Fonts, sizes and hierarchy.
 
 ## Two typefaces, two jobs
 
-| Font | Token | Used for |
-| --- | --- | --- |
-| **Pixelify Sans** | `--font-pixel` | Headings, dialog titles, display text |
-| **IBM Plex Mono** | `--font-body` | Body copy, labels, controls, code |
+| Token | Used for | Night Garden | Other palettes |
+| --- | --- | --- | --- |
+| `--font-pixel` | Headings, dialog titles, display text | **Geist Pixel** | **Pixelify Sans** |
+| `--font-body` | Body copy, labels, controls, code | **Geist Mono** | **IBM Plex Mono** |
 
-Both fonts are bundled with the package and load through `@font-face` in `styles.css`. See [Fonts](../resources/fonts.md) for licenses.
+Each palette sets its own pair. All four fonts are bundled with the package and load through `@font-face` in `styles.css`. See [Fonts](../resources/fonts.md) for licenses.
 
 Use the pixel face sparingly. Long paragraphs in a pixel font are hard to read, so keep it for the top of the hierarchy:
 

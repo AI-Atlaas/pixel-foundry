@@ -11,7 +11,7 @@
 // workflow installs the version in the root package.json first.
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -75,7 +75,9 @@ for (const file of result.outputFiles) {
   await writeFile(join(out, 'assets', name), file.contents);
 }
 
-for (const font of ['pixelify-latin.ttf', 'plex-latin.ttf']) {
+// Every font the package ships (the theme picks which ones it uses).
+const fonts = (await readdir(join(pkgDist, 'fonts'))).filter((f) => /\.(ttf|woff2)$/.test(f));
+for (const font of fonts) {
   await writeFile(join(out, 'assets', font), await readFile(join(pkgDist, 'fonts', font)));
 }
 
@@ -161,5 +163,5 @@ ${demos.map((d) => `<h2>${escape(d.title)}</h2>\n<iframe src="frame.html?demo=${
 `,
 );
 
-const files = result.outputFiles.length + 2;
+const files = result.outputFiles.length + fonts.length;
 console.log(`Built ${demos.length} demos with @ai-atlaas/pixel-foundry@${version} into out/ (${files} assets, build ${buildId})`);

@@ -29,4 +29,4 @@ SOFTWARE.
 ```
 
 ## Fonts
-`dist/fonts/` bundles **Pixelify Sans** and **IBM Plex Mono**, both under the SIL Open Font License 1.1. The full texts are shipped next to the fonts: `Pixelify-OFL.txt`, `Plex-OFL.txt`, `licenses.txt`.
+`dist/fonts/` bundles **Pixelify Sans**, **IBM Plex Mono**, **Geist Pixel** and **Geist Mono**, all under the SIL Open Font License 1.1. Geist Pixel and Geist Mono are by The Geist Project Authors (https://github.com/vercel/geist-font). The full texts are shipped next to the fonts: `Pixelify-OFL.txt`, `Plex-OFL.txt`, `GeistPixel-OFL.txt`, `GeistMono-OFL.txt`, `licenses.txt`.

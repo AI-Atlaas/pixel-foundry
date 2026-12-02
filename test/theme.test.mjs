@@ -42,3 +42,12 @@ test('preset CSS has light and dark blocks', () => {
   assert.match(css, /:root \{[\s\S]*color-scheme: light;/);
   assert.match(css, /\.dark, \[data-theme="dark"\] \{[\s\S]*color-scheme: dark;/);
 });
+
+test('presets can set their own fonts', () => {
+  const night = tokens({ ...defaults, preset: 'night-garden' });
+  assert.match(night['--font-pixel'], /^"Geist Pixel"/);
+  assert.match(night['--font-body'], /^"Geist Mono"/);
+  const parchment = tokens({ ...defaults, preset: 'parchment' });
+  assert.equal(parchment['--font-pixel'], '"Pixelify Sans", monospace');
+  assert.equal(parchment['--font-body'], '"IBM Plex Mono", monospace');
+});

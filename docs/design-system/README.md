@@ -25,7 +25,7 @@ See [Palettes](palettes.md) and [Design tokens](tokens.md).
 
 ## 3. Pixel display, readable body
 
-**Pixelify Sans** is for headings and display text only. **IBM Plex Mono** carries labels, controls, code and body copy. Long paragraphs in a pixel font are tiring to read, so the display face stays at the top of the hierarchy. See [Typography](typography.md).
+The pixel font (**Pixelify Sans**, or **Geist Pixel** in Night Garden) is for headings and display text only. A monospaced font (**IBM Plex Mono**, or **Geist Mono** in Night Garden) carries labels, controls, code and body copy. Long paragraphs in a pixel font are tiring to read, so the display face stays at the top of the hierarchy. See [Typography](typography.md).
 
 ## 4. Tactile, honest interaction
 

@@ -24,7 +24,7 @@ import { PixelButton } from '@ai-atlaas/pixel-foundry';
   ![The five palettes, each shown as a light card with a dark card layered on top](.gitbook/assets/palettes.png)
 * **shadcn-compatible tokens.** The color variables use the same names as shadcn/ui, so existing shadcn components pick up the palette too. See [Design tokens](design-system/tokens.md).
 * **Adjustable pixel geometry:** border width, shadow depth and control density are system-wide settings.
-* **Self-hosted open fonts** (Pixelify Sans and IBM Plex Mono) and **Pixelarticons** UI icons. See [Resources](resources/fonts.md).
+* **Self-hosted open fonts** (Pixelify Sans and IBM Plex Mono, plus Geist Pixel and Geist Mono for Night Garden) and **Pixelarticons** UI icons. See [Resources](resources/fonts.md).
 * **Runtime theming** with `applyTheme()`, or static CSS files with no JavaScript.
 
 ## How it is built
