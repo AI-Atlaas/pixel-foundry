@@ -4,6 +4,8 @@ description: A command or code sample with syntax colours and a copy button.
 
 # Code block
 
+{% @pixel-foundry/demo demo="code-block" %}
+
 A command or code sample with syntax colours and a copy button.
 
 ## Import
