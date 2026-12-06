@@ -4,7 +4,7 @@
 
 **A pixel-art design system for React, built on [Base UI](https://base-ui.com).**
 
-Crisp pixel borders, hard offset shadows, bitmap icons and cursors, and a pixel display font, on top of accessible, unstyled Base UI primitives. Includes 31 components, 5 palettes with light and dark modes, and shadcn-compatible design tokens.
+Crisp pixel borders, hard offset shadows, bitmap icons and cursors, and a pixel display font, on top of accessible, unstyled Base UI primitives. Includes 34 components, 5 palettes with light and dark modes, and shadcn-compatible design tokens.
 
 ![Pixel Foundry components in the Night Garden, Parchment, Arcade, Ocean and Pocket palettes, layered over each other](docs/.gitbook/assets/hero.png)
 
@@ -31,7 +31,7 @@ Add `class="dark"` to `<html>` for dark mode.
 
 ## Features
 
-- **31 components:** buttons, form controls, overlays, menus and display pieces. Each one wraps Base UI, so keyboard, focus and ARIA behavior come built in.
+- **34 components:** buttons, form controls, overlays, menus and display pieces. Each one wraps Base UI, so keyboard, focus and ARIA behavior come built in.
 - **5 palettes:** Night Garden, Parchment, Pocket, Arcade and Ocean, each with a paired light and dark mode that passes WCAG AA text contrast.
 - **Adjustable geometry:** border width, shadow depth and control density are system-wide tokens.
 - **Runtime theming** with `applyTheme()`, or static CSS files with no JavaScript.

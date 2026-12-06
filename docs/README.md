@@ -18,7 +18,7 @@ import { PixelButton } from '@ai-atlaas/pixel-foundry';
 
 ## What you get
 
-* **31 React components:** buttons, form controls, overlays, menus and display pieces. See [Components](components/README.md).
+* **34 React components:** buttons, form controls, overlays, menus and display pieces. See [Components](components/README.md).
 * **5 palettes**, each with a paired light and dark mode: Night Garden, Parchment, Pocket, Arcade and Ocean. See [Palettes](design-system/palettes.md).
 
   ![The five palettes, each shown as a light card with a dark card layered on top](.gitbook/assets/palettes.png)
