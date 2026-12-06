@@ -21,6 +21,7 @@ Requires Node.js 20 or newer.
 | `npm run typecheck` | TypeScript check of `src/` |
 | `npm run build` | Clears `dist/`, bundles `src/` with tsup (ESM + type definitions), copies `styles/` and fonts, and generates `dist/themes/*.css` |
 | `npm test` | Runs `test/*.test.mjs` against the build: WCAG contrast for every palette, token mapping, theme CSS output |
+| `npm run covers` | Builds the package, then redraws the README and docs cover images (`docs/.gitbook/assets/hero.png` and `palettes.png`). See [Cover images](#cover-images) |
 | `npm pack` | Builds `ai-atlaas-pixel-foundry-<version>.tgz`, exactly what npm would publish |
 
 `npm test` reads from `dist/`, so run `npm run build` first.
@@ -40,6 +41,8 @@ Requires Node.js 20 or newer.
 │   └── fonts/            font files + OFL licenses
 ├── scripts/
 │   ├── build-styles.mjs      writes dist/styles.css, fonts and themes
+│   ├── build-covers.mjs      draws the cover images from covers/
+│   ├── covers/               the cover page, made with the package's components
 │   ├── prepare-release.mjs   bumps the version and dates the changelog
 │   └── release-notes.mjs     prints a version's changelog notes
 ├── .github/workflows/    Prepare release, Publish to npm, Deploy demos
@@ -63,6 +66,7 @@ Requires Node.js 20 or newer.
 1. Edit `presets` in `src/theme.ts`. Each mode has 8 colors in this order: background, card, foreground, muted-foreground, secondary, primary, primary-foreground, accent.
 2. Run `npm run build && npm test`. The contrast test fails if any text pair drops below 4.5:1.
 3. Update `docs/design-system/palettes.md`.
+4. Run `npm run covers`, so the cover images show the new palette.
 
 ## Trying a build in another project
 
@@ -98,6 +102,14 @@ The workflow uses npm **trusted publishing**: npm verifies the workflow through 
 The `production` environment has a required reviewer, set in **Settings → Environments**, so every publish waits for approval. Remove the reviewer there to publish without approval.
 
 The package is published under the **AI Atlaas** npm organization as `@ai-atlaas/pixel-foundry`. `publishConfig.access` is set to `public` in `package.json`, because scoped packages are private by default.
+
+## Cover images
+
+The cover images at the top of the README and the docs home are drawn with the package itself. `scripts/covers/covers.tsx` lays out both images with the real components, and `npm run covers` bundles it from `src/`, opens it in headless Chrome and saves each image at 2x.
+
+The component and palette counts come from the code, so run `npm run covers` after adding a component or a palette, or after any change that alters how the components look. To change what the images show, edit `covers.tsx` and `covers.css` in `scripts/covers/`.
+
+The script needs Chrome, Chromium or Edge. If it can't find one, set `CHROME_PATH` to the browser's executable. Fonts and image sizes can differ slightly between systems, so check the images before committing them.
 
 ## Docs
 
