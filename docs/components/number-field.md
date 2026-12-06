@@ -27,4 +27,6 @@ import { PixelNumberField } from '@ai-atlaas/pixel-foundry';
 | `label` | `string` | |
 | `min`, `max` | `number` | |
 | `defaultValue` | `number` | |
+| `value` | `number \| null` | |
+| `onValueChange` | `(value: number \| null) => void` | |
 | `step` | `number` | `1` |

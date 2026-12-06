@@ -4,6 +4,27 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Added**
+
+* `PixelCopyButton` copies text to the clipboard and confirms it on screen and to screen readers.
+* `PixelCodeBlock` shows a command or code sample with syntax colours and a copy button. It colours TSX, TypeScript, JavaScript, CSS, HTML, JSON and shell, picking the language from the label's file extension or the `language` prop. The colours come from the theme and can be changed with `--code-*` variables.
+* `highlightCode()` and `languageFromName()` split code into coloured tokens, with no extra dependencies.
+* `PixelCard` is a bordered panel for grouping content.
+* `PixelNumberField` accepts `value` and `onValueChange`, so an app can read and control the number.
+
+**Changed**
+
+* `PixelRadioGroup` option labels accept any React content, not only text.
+* In dark mode, hard shadows are a mid-tone: 45% of the ink color (`--foreground`) mixed into the background, at least 3:1 against the page and cards. The old near-black shadow was almost invisible on the dark backgrounds, at 1.02:1 on Night Garden. Light mode still uses the ink color.
+
+**Fixed**
+
+* `PixelSlider` thumbs show the focus ring when the slider has keyboard focus.
+* The toast's check mark is 28px, as tall as the title's line, instead of 36px.
+* `PixelCheckbox` centres its check mark. It sat low and to one side, because the icon was laid out inline.
+
 ## 0.4.0 (2026-12-02)
 
 **Added**

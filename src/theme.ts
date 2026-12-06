@@ -20,6 +20,11 @@ export const presets: Preset[] = [
   { id: 'arcade', name: 'Arcade', note: 'Insert a little imagination', colors: ['#f2edfa','#dfd2f0','#7543c0','#302041'], light: ['#f2edfa','#fffbff','#302041','#705f7e','#e7def0','#7543c0','#ffffff','#e7d9fa'], dark: ['#21192d','#2c223b','#f1e8ff','#baabce','#40324e','#c6a0ff','#281737','#4c3567'] },
   { id: 'ocean', name: 'Ocean', note: 'Fresh from the save point', colors: ['#eaf2f3','#c7dfe2','#206979','#21363c'], light: ['#eaf2f3','#f9fdfd','#21363c','#536a70','#dce8ea','#206979','#ffffff','#d4e8ec'], dark: ['#17272e','#20343c','#e6f5f5','#a0bcc5','#304a53','#8bd4df','#162e33','#31515b'] },
 ];
+/** Blend two #rrggbb colors; `weight` is the share of `a`. */
+function mixHex(a: string, b: string, weight: number) {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map(i => Math.round(channel(a, i) * weight + channel(b, i) * (1 - weight)).toString(16).padStart(2, '0')).join('');
+}
 export function foregroundFor(hex: string) {
   const rgb = hex.match(/[0-9a-f]{2}/gi)?.map(x => parseInt(x,16)/255) ?? [1,1,1];
   const linear = rgb.map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
@@ -29,7 +34,7 @@ export function foregroundFor(hex: string) {
 export function tokens(s: Settings): Record<string,string> {
   const p = presets.find(p => p.id === s.preset) ?? presets[0];
   const [bg,card,fg,muted,secondary,primary,primaryFg,accent] = s.dark ? p.dark : p.light;
-  return { '--background':bg, '--foreground':fg, '--card':card, '--card-foreground':fg, '--popover':card, '--popover-foreground':fg, '--primary':s.accent || primary, '--primary-foreground':s.accent ? foregroundFor(s.accent) : primaryFg, '--secondary':secondary, '--secondary-foreground':fg, '--muted':secondary, '--muted-foreground':muted, '--accent':accent, '--accent-foreground':fg, '--border':fg, '--input':muted, '--ring':fg, '--destructive':s.dark?'#ff9f99':'#ad2c25', '--destructive-foreground':s.dark?'#311b1a':'#ffffff', '--success':s.dark?'#b7d89a':'#3b6534', '--warning':s.dark?'#efd28b':'#805c13', '--radius':'0px', '--pixel':s.pixel+'px', '--pixel-shadow':s.shadow+'px', '--control-height':s.density==='compact'?'32px':'40px', '--font-pixel':p.fontPixel ?? DEFAULT_FONT_PIXEL, '--font-body':p.fontBody ?? DEFAULT_FONT_BODY, '--shadow-color':s.dark?'#10100f':fg, '--desktop-font-size':'16px', '--mobile-font-size':'14px', ...cursorTokens(s.pixelCursor,s.accent||primary,fg) };
+  return { '--background':bg, '--foreground':fg, '--card':card, '--card-foreground':fg, '--popover':card, '--popover-foreground':fg, '--primary':s.accent || primary, '--primary-foreground':s.accent ? foregroundFor(s.accent) : primaryFg, '--secondary':secondary, '--secondary-foreground':fg, '--muted':secondary, '--muted-foreground':muted, '--accent':accent, '--accent-foreground':fg, '--border':fg, '--input':muted, '--ring':fg, '--destructive':s.dark?'#ff9f99':'#ad2c25', '--destructive-foreground':s.dark?'#311b1a':'#ffffff', '--success':s.dark?'#b7d89a':'#3b6534', '--warning':s.dark?'#efd28b':'#805c13', '--radius':'0px', '--pixel':s.pixel+'px', '--pixel-shadow':s.shadow+'px', '--control-height':s.density==='compact'?'32px':'40px', '--font-pixel':p.fontPixel ?? DEFAULT_FONT_PIXEL, '--font-body':p.fontBody ?? DEFAULT_FONT_BODY, '--shadow-color':s.dark ? mixHex(fg, bg, 0.45) : fg, '--desktop-font-size':'16px', '--mobile-font-size':'14px', ...cursorTokens(s.pixelCursor,s.accent||primary,fg) };
 }
 export function exportCSS(s:Settings) { return `/* Pixel Foundry · ${s.preset} · ${s.dark?'dark':'light'}\n * Semantic tokens compatible with shadcn/ui.\n * Add pixel-foundry.css and the React recipes for pixel geometry. */\n:root {\n${Object.entries(tokens(s)).map(([k,v])=>`  ${k}: ${v};`).join('\n')}\n  color-scheme: ${s.dark?'dark':'light'};\n}\n`; }
 

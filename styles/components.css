@@ -266,11 +266,13 @@ body{font-size:var(--text-base);line-height:1.75}
   gap: 10px;
   padding: 12px;
 }
+.px-toast-mark svg { display: block; }
 .px-toast-mark {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  /* As tall as the title's first line, so the mark sits beside it rather than above it. */
+  width: 28px;
+  height: 28px;
   background: var(--primary);
   color: var(--primary-foreground);
 }
@@ -549,3 +551,107 @@ body{font-size:var(--text-base);line-height:1.75}
   outline: 2px dashed var(--ring);
   outline-offset: 3px;
 }
+
+/* Cards, copy buttons and code */
+.px-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.px-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: calc(24px - var(--pixel));
+  border: var(--pixel) solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+.px-copy-labels { display: inline-grid; }
+.px-copy-labels > span {
+  grid-area: 1 / 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.px-copy-labels > [data-hidden] { visibility: hidden; }
+.px-code-command,
+.px-code-block {
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--pixel) solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--shadow-color);
+}
+.px-code-command code,
+.px-code-block code { font-family: var(--font-body); }
+.px-code-command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.px-code-command code {
+  flex: 9999 1 auto;
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+/* Words never break, so a package name stays in one piece. */
+.px-code-command code > span { white-space: nowrap; }
+.px-code-command .px-button { flex: 1 0 auto; }
+.px-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--input);
+  color: var(--muted-foreground);
+  font: var(--text-label) / 1.5 var(--font-body);
+}
+.px-code-block pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: var(--text-label);
+  line-height: 1.7;
+}
+.px-code-block pre:focus-visible {
+  outline: 2px dashed var(--ring);
+  outline-offset: -5px;
+}
+/* Syntax colours. Blue and purple are mixed with the ink, so they stay at least 5:1 on cards in every palette and mode.
+   Browsers without color-mix() show those tokens in the text color. */
+.px-code-command,
+.px-code-block {
+  --code-comment: var(--muted-foreground);
+  --code-keyword: var(--destructive);
+  --code-string: color-mix(in oklab, #2f6fd6 60%, var(--foreground));
+  --code-number: var(--warning);
+  --code-function: color-mix(in oklab, #8a4fd6 60%, var(--foreground));
+  --code-tag: var(--success);
+  --code-attr: var(--warning);
+  --code-property: var(--card-foreground);
+}
+.px-code-comment { color: var(--code-comment); }
+.px-code-keyword { color: var(--code-keyword); }
+.px-code-string { color: var(--code-string); }
+.px-code-number { color: var(--code-number); }
+.px-code-function { color: var(--code-function); }
+.px-code-tag { color: var(--code-tag); }
+.px-code-attr { color: var(--code-attr); }
+.px-code-property { color: var(--code-property); }
+
+/* Base UI puts keyboard focus on a hidden input inside the slider thumb, so show the ring on the thumb. */
+.px-thumb:has(:focus-visible) { outline: 2px dashed var(--ring); outline-offset: 4px; }
+
+/* Centre the check: Base UI's indicator is an inline span, and the icon snaps to its 24px grid. */
+.px-checkbox > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.px-checkbox svg { display: block; flex: none; }

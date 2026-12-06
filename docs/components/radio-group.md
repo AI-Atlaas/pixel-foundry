@@ -35,6 +35,6 @@ const [billing, setBilling] = useState('monthly');
 | Prop | Type |
 | --- | --- |
 | `label` | `string` |
-| `options` | `{ value: string; label: string }[]` |
+| `options` | `{ value: string; label: ReactNode }[]` |
 | `value` | `string` |
 | `onValueChange` | `(value: string) => void` |
