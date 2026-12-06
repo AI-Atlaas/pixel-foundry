@@ -1,5 +1,5 @@
 
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Avatar } from '@base-ui/react/avatar';
@@ -29,6 +29,7 @@ import { Slider } from '@base-ui/react/slider';
 import { Tooltip } from '@base-ui/react/tooltip';
 import { Icon, type IconName } from './icon';
 import { PixelButton, PixelCheckbox } from './core';
+import { highlightCode, languageFromName, type CodeLanguage, type CodeToken } from './highlight';
 
 export function PixelCombobox({
   label, items, placeholder = 'Search options…',
@@ -532,18 +533,29 @@ export function PixelMeter({ label, value, max, unit }: {
   );
 }
 
-export function PixelNumberField({ label, min, max, defaultValue, step = 1 }: {
+export function PixelNumberField({ label, min, max, defaultValue, value, onValueChange, step = 1 }: {
   label: string;
   min: number;
   max: number;
-  defaultValue: number;
+  defaultValue?: number;
+  /** Controlled value. `null` means the field is empty. */
+  value?: number | null;
+  onValueChange?: (value: number | null) => void;
   step?: number;
 }) {
   const id = useId();
   const hintId = id + '-range';
 
   return (
-    <NumberField.Root id={id} min={min} max={max} defaultValue={defaultValue} step={step}>
+    <NumberField.Root
+      id={id}
+      min={min}
+      max={max}
+      defaultValue={defaultValue}
+      value={value}
+      onValueChange={(next) => onValueChange?.(next)}
+      step={step}
+    >
       <label className="field-label" htmlFor={id}>{label}</label>
       <NumberField.Group className="px-stepper">
         <NumberField.Decrement className="px-toggle" aria-label={'Decrease ' + label}>
@@ -639,7 +651,7 @@ export function PixelTooltip({ label, text, icon, onClick, expanded }: {
 
 export function PixelRadioGroup({ label, options, value, onValueChange }: {
   label: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: ReactNode }[];
   value: string;
   onValueChange: (value: string) => void;
 }) {
@@ -697,5 +709,119 @@ export function PixelRangeSlider({ label, min, max, step = 1, initial, currency 
         </Slider.Track>
       </Slider.Control>
     </Slider.Root>
+  );
+}
+
+export function PixelCard({ className = '', ...props }: ComponentProps<'div'>) {
+  return <div className={`px-card ${className}`.trim()} {...props} />;
+}
+
+export function PixelCopyButton({
+  text, children = 'Copy', copiedLabel = 'Copied', fallbackRef, onClick, ...props
+}: Omit<ComponentProps<typeof PixelButton>, 'children'> & {
+  /** Exactly what goes on the clipboard. */
+  text: string;
+  children?: ReactNode;
+  copiedLabel?: string;
+  /** Element to select when the browser blocks clipboard access. */
+  fallbackRef?: RefObject<HTMLElement | null>;
+}) {
+  const [status, setStatus] = useState<'idle' | 'copied' | 'blocked'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  async function copy() {
+    let next: 'copied' | 'blocked' = 'copied';
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      next = 'blocked';
+      const target = fallbackRef?.current;
+      if (target) {
+        window.getSelection()?.selectAllChildren(target);
+        target.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    setStatus(next);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus('idle'), 2000);
+  }
+
+  const copied = status === 'copied';
+  const blockedMessage = fallbackRef ? 'Copying is blocked. The text is selected instead.' : 'Copying is blocked.';
+
+  return (
+    <>
+      <PixelButton
+        {...props}
+        onClick={(event) => {
+          onClick?.(event);
+          void copy();
+        }}
+      >
+        {/* Both labels share one grid cell, so the button keeps its width. */}
+        <span className="px-copy-labels">
+          <span data-hidden={copied || undefined}>{children}</span>
+          <span data-hidden={!copied || undefined}>{copiedLabel}</span>
+        </span>
+      </PixelButton>
+      <span className="px-visually-hidden" role="status">
+        {copied ? copiedLabel : status === 'blocked' ? blockedMessage : ''}
+      </span>
+    </>
+  );
+}
+
+function CodeTokens({ tokens }: { tokens: CodeToken[] }) {
+  return <>{tokens.map(([type, text], index) => type ? <span key={index} className={`px-code-${type}`}>{text}</span> : text)}</>;
+}
+
+export function PixelCodeBlock({ code, label, variant = 'block', language, copyLabel, codeRef }: {
+  code: string;
+  /** Names the code, e.g. "App.tsx". Visible in the `block` variant. */
+  label: string;
+  /** `command` is one line that wraps at spaces, with a large copy button. `block` scrolls sideways. */
+  variant?: 'command' | 'block';
+  /** Colours the code. Defaults to `bash` for a command, and otherwise to the label's file extension, or `text`. */
+  language?: CodeLanguage;
+  copyLabel?: string;
+  /** Ref to the code element, e.g. to select it from elsewhere on the page. */
+  codeRef?: RefObject<HTMLElement | null>;
+}) {
+  const ownRef = useRef<HTMLElement>(null);
+  const ref = codeRef ?? ownRef;
+  const tokens = useMemo(
+    () => highlightCode(code, language ?? (variant === 'command' ? 'bash' : languageFromName(label))),
+    [code, language, variant, label],
+  );
+
+  if (variant === 'command') {
+    // Group the tokens into words, so the command wraps only at spaces.
+    const words: CodeToken[][] = [[]];
+    for (const [type, text] of tokens) {
+      text.split(' ').forEach((part, index) => {
+        if (index) words.push([]);
+        if (part) words[words.length - 1].push([type, part]);
+      });
+    }
+    return (
+      <div className="px-code-command" role="group" aria-label={label}>
+        <code ref={ref}>
+          {words.flatMap((word, index) => [index ? ' ' : '', <span key={index}><CodeTokens tokens={word} /></span>])}
+        </code>
+        <PixelCopyButton text={code} size="lg" fallbackRef={ref}>{copyLabel ?? 'Copy command'}</PixelCopyButton>
+      </div>
+    );
+  }
+
+  return (
+    <div className="px-code-block">
+      <div className="px-code-bar">
+        <span>{label}</span>
+        <PixelCopyButton text={code} size="sm" variant="outline" fallbackRef={ref}>{copyLabel ?? 'Copy code'}</PixelCopyButton>
+      </div>
+      <pre tabIndex={0} role="region" aria-label={label}><code ref={ref}><CodeTokens tokens={tokens} /></code></pre>
+    </div>
   );
 }

@@ -25,7 +25,7 @@ The color names match [shadcn/ui](https://ui.shadcn.com/docs/theming): each surf
 | `--destructive` / `--destructive-foreground` | Errors and dangerous actions |
 | `--success` | Positive status, confirmations |
 | `--warning` | Caution status |
-| `--shadow-color` | Hard shadow color |
+| `--shadow-color` | Hard shadow color. The ink color (`--foreground`) in light mode; in dark mode, 45% of the ink mixed into the background |
 
 See [Palettes](palettes.md) for the values in each theme.
 
