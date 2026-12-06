@@ -20,7 +20,7 @@ Requires Node.js 20 or newer.
 | --- | --- |
 | `npm run typecheck` | TypeScript check of `src/` |
 | `npm run build` | Clears `dist/`, bundles `src/` with tsup (ESM + type definitions), copies `styles/` and fonts, and generates `dist/themes/*.css` |
-| `npm test` | Runs `test/*.test.mjs` against the build: WCAG contrast for every palette, token mapping, theme CSS output |
+| `npm test` | Runs `test/*.test.mjs` against the build: WCAG contrast for every palette, token mapping, theme CSS output, syntax colouring, and the docs rules in [Adding a component](#adding-a-component) |
 | `npm run covers` | Builds the package, then redraws the README and docs cover images (`docs/.gitbook/assets/hero.png` and `palettes.png`). See [Cover images](#cover-images) |
 | `npm pack` | Builds `ai-atlaas-pixel-foundry-<version>.tgz`, exactly what npm would publish |
 
@@ -32,7 +32,8 @@ Requires Node.js 20 or newer.
 ├── src/
 │   ├── index.ts          public exports
 │   ├── core.tsx          button, switch, checkbox, slider, select, modal
-│   ├── extras.tsx        the other 25 components
+│   ├── extras.tsx        the other 28 components
+│   ├── highlight.ts      highlightCode() for PixelCodeBlock
 │   ├── icon.tsx          Icon + icon names
 │   ├── click-effects.tsx
 │   └── theme.ts          palettes, tokens(), applyTheme(), presetCSS() (no React)
@@ -46,7 +47,7 @@ Requires Node.js 20 or newer.
 │   ├── prepare-release.mjs   bumps the version and dates the changelog
 │   └── release-notes.mjs     prints a version's changelog notes
 ├── .github/workflows/    Prepare release, Publish to npm, Deploy demos
-├── test/theme.test.mjs
+├── test/                theme.test.mjs, highlight.test.mjs, docs.test.mjs
 ├── docs/                 this GitBook documentation
 ├── gitbook-integration/  the live demos and the GitBook block that embeds them
 └── tsup.config.ts
@@ -54,12 +55,25 @@ Requires Node.js 20 or newer.
 
 ## Adding a component
 
+**A component isn't finished until its docs are.** A pull request that adds a component, or changes its props, includes the docs in the same pull request. `npm test` checks most of this, and the release workflow runs it, so a component with missing docs can't be published.
+
 1. Write the wrapper in `src/extras.tsx`. Compose Base UI parts and apply `px-*` classes, and require a `label` or `children` for the accessible name.
 2. Add any new styles to `styles/components.css`. Use tokens (`var(--primary)`, `var(--pixel)`, …), never hard-coded colors.
 3. Run `npm run typecheck && npm run build`.
-4. Add a page for it in `docs/components/`, for example `docs/components/date-field.md`. Follow the existing pages: a live demo, then **Import**, **Usage** and **Props** sections.
-5. Add a demo for it, as described in [Live demos](#live-demos), once the component is in a published release.
-6. Link the page in `docs/SUMMARY.md` (components are listed alphabetically) and in the catalog in `docs/components/README.md`.
+4. Add a page for it in `docs/components/`, for example `docs/components/date-field.md`. Follow the existing pages: a live demo, then **Import**, **Usage** and **Props** sections. The **Import** line must name the component. For a changed component, update its **Usage** and **Props**.
+5. Link the page in `docs/SUMMARY.md` (components are listed alphabetically) and in the catalog in `docs/components/README.md`.
+6. Add a line for it under `## Unreleased` in the [Changelog](changelog.md).
+7. Run `npm test`.
+8. After the release that includes it, add its live demo, as described in [Live demos](#live-demos), and embed it at the top of the page. Demos build from the published package, so they can't be added earlier.
+
+`test/docs.test.mjs` fails when:
+
+* a `Pixel*` component has no page with an import line for it,
+* a page is missing from `docs/SUMMARY.md` or the catalog,
+* a page has no live demo, once its component is older than the latest release,
+* a page embeds a demo that isn't in `gitbook-integration/frame/demos/demos.json`, or that file lists a demo with no `.tsx` file.
+
+It doesn't check that the page's text is right, so review that by hand.
 
 ## Adding or changing a palette
 
@@ -88,6 +102,7 @@ Releases are automated with two workflows. `main` only accepts changes through p
 2. Review and merge the pull request.
 3. Merging starts **Publish to npm**. It sees that the version has no `v<version>` tag yet, waits for approval in the `production` environment, and publishes. Approve it from the run page (**Review deployments**).
 4. After the publish succeeds, the same run tags the commit `v<version>`, creates the GitHub Release with the changelog section as its notes, and redeploys the docs demos with the new version (see [Live demos](#live-demos)).
+5. Add live demos for the components this release added, in a new pull request. `npm test` starts failing for any of them at the next release.
 
 Opening the pull request in step 1 needs **Allow GitHub Actions to create and approve pull requests** in **Settings → Actions → General**. Without it, the workflow still pushes the branch, and its run summary links to a page where you open the pull request with one click.
 

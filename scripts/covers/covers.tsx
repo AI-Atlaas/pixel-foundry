@@ -35,7 +35,7 @@ function Hero() {
         <div className="eyebrow-line"><i /> BASE UI · REACT · DESIGN SYSTEM</div>
         <h1 className="hero-title">Pixel<br /><span>Foundry</span></h1>
         <p className="hero-sub">A pixel-art design system for React. {componentCount} components, {presets.length} palettes, light and dark.</p>
-        <span className="chip"><b>$</b> npm install {pkg.name}</span>
+        <span className="chip"><b>$</b> npm i {pkg.name}</span>
         <div className="swatches">
           {presets.map((p) => <span className="swatch" key={p.id}><i style={{ background: `linear-gradient(90deg, ${p.colors[0]} 0 50%, ${p.colors[2]} 50% 100%)` }} />{p.name}</span>)}
         </div>

@@ -4,6 +4,8 @@ description: A button that copies text to the clipboard.
 
 # Copy button
 
+{% @pixel-foundry/demo demo="copy-button" %}
+
 A button that copies text and says so for two seconds, on screen and to screen readers. Its width doesn't change.
 
 ## Import

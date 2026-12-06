@@ -4,6 +4,8 @@ description: A bordered panel for grouping content.
 
 # Card
 
+{% @pixel-foundry/demo demo="card" %}
+
 A bordered panel for grouping content. Its padding shrinks as the border grows, so changing `--pixel` doesn't move what's inside.
 
 ## Import
