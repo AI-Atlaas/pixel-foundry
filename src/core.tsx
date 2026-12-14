@@ -77,7 +77,7 @@ export function PixelSelect({ label, value, options, onChange }: {
       <Select.Label className="field-label">{label}</Select.Label>
       <Select.Trigger className="px-select">
         <Select.Value />
-        <Select.Icon><Icon name="down" size={12} /></Select.Icon>
+        <Select.Icon><Icon name="down" /></Select.Icon>
       </Select.Trigger>
       <Select.Portal>
         <Select.Positioner className="px-positioner" sideOffset={6} alignItemWithTrigger={false}>
@@ -86,7 +86,7 @@ export function PixelSelect({ label, value, options, onChange }: {
               {options.map((o) => (
                 <Select.Item className="px-menu-item" value={o.value} key={o.value}>
                   <Select.ItemText>{o.label}</Select.ItemText>
-                  <Select.ItemIndicator><Icon name="check" size={12} /></Select.ItemIndicator>
+                  <Select.ItemIndicator><Icon name="check" /></Select.ItemIndicator>
                 </Select.Item>
               ))}
             </Select.List>
