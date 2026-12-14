@@ -22,7 +22,7 @@ function Frame({ preset, dark, tag, style, children, className = '' }: { preset:
 }
 
 function StaticMenu({ items, selected }: { items: string[]; selected?: string }) {
-  return <div className="px-popup" role="listbox">{items.map((i) => <div key={i} className="px-menu-item" data-highlighted={i === selected ? '' : undefined}>{i}{i === selected && <Icon name="check" size={12} />}</div>)}</div>;
+  return <div className="px-popup" role="listbox">{items.map((i) => <div key={i} className="px-menu-item" data-highlighted={i === selected ? '' : undefined}>{i}{i === selected && <Icon name="check" />}</div>)}</div>;
 }
 
 function Hero() {

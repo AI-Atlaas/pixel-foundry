@@ -9,7 +9,7 @@ export default function MenuDemo() {
     <div className="demo-stack">
       <Menu.Root>
         <Menu.Trigger className="px-button secondary">
-          Actions <Icon name="down" size={12} />
+          Actions <Icon name="down" />
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Positioner className="px-positioner" sideOffset={6}>

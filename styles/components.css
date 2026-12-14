@@ -655,3 +655,6 @@ body{font-size:var(--text-base);line-height:1.75}
 /* Centre the check: Base UI's indicator is an inline span, and the icon snaps to its 24px grid. */
 .px-checkbox > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .px-checkbox svg { display: block; flex: none; }
+
+/* Keep dropdown arrows and checks centred, without adding to the row's height. */
+.px-select svg, .px-menu-item svg { display: block; flex: none; }

@@ -47,10 +47,10 @@ export function PixelCombobox({
         <Combobox.Input id={id} className="px-input" placeholder={placeholder} />
         <div className="px-combobox-actions">
           <Combobox.Clear className="px-icon-control" aria-label="Clear selection">
-            <Icon name="close" size={12} />
+            <Icon name="close" />
           </Combobox.Clear>
           <Combobox.Trigger className="px-icon-control" aria-label="Show options">
-            <Icon name="down" size={12} />
+            <Icon name="down" />
           </Combobox.Trigger>
         </div>
       </Combobox.InputGroup>
@@ -62,7 +62,7 @@ export function PixelCombobox({
               {(item: string) => (
                 <Combobox.Item key={item} value={item} className="px-menu-item">
                   {item}
-                  <Combobox.ItemIndicator><Icon name="check" size={12} /></Combobox.ItemIndicator>
+                  <Combobox.ItemIndicator><Icon name="check" /></Combobox.ItemIndicator>
                 </Combobox.Item>
               )}
             </Combobox.List>
@@ -279,7 +279,7 @@ export function PixelNavigationMenu({
           <NavigationMenu.Item key={group.label} value={group.label}>
             <NavigationMenu.Trigger className="px-button outline">
               {group.label}
-              <NavigationMenu.Icon className="px-nav-caret"><Icon name="down" size={12} /></NavigationMenu.Icon>
+              <NavigationMenu.Icon className="px-nav-caret"><Icon name="down" /></NavigationMenu.Icon>
             </NavigationMenu.Trigger>
             <NavigationMenu.Content className="px-nav-content">
               {group.links.map((link) => (
@@ -411,7 +411,7 @@ export function PixelCollapsible({ label, children }: { label: string; children:
   return (
     <Collapsible.Root className="px-collapsible">
       <Collapsible.Trigger className="px-button outline px-disclosure">
-        {label} <Icon name="down" size={12} />
+        {label} <Icon name="down" />
       </Collapsible.Trigger>
       <Collapsible.Panel className="px-disclosure-panel">{children}</Collapsible.Panel>
     </Collapsible.Root>
@@ -438,7 +438,7 @@ function PixelActionMenu({ label, actions, menubar = false }: {
     <Menu.Root>
       <Menu.Trigger className={menubar ? 'px-menubar-trigger' : 'px-button outline'}>
         {label}
-        <Icon name="down" size={12} />
+        <Icon name="down" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner className="px-positioner" sideOffset={6} align="start">

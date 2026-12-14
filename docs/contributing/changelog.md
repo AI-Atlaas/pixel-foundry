@@ -4,6 +4,12 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Fixed**
+
+* Dropdown arrows and check marks are 24px instead of 12px, which was too small to read. This covers the select, combobox, menubar, context menu, navigation menu and collapsible, and the combobox's clear button.
+
 ## 0.5.0 (2026-12-06)
 
 **Added**
