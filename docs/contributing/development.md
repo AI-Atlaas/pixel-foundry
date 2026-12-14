@@ -50,8 +50,29 @@ Requires Node.js 20 or newer.
 ├── test/                theme.test.mjs, highlight.test.mjs, docs.test.mjs
 ├── docs/                 this GitBook documentation
 ├── gitbook-integration/  the live demos and the GitBook block that embeds them
+├── landing/             the landing page, a small game run by the components
 └── tsup.config.ts
 ```
+
+## Landing page
+
+`landing/` is a separate Vite app that uses the package from the repo root. It isn't part of the npm package.
+
+```bash
+npm install && npm run build
+cd landing
+npm install
+npm run dev
+```
+
+| Path | What it holds |
+| --- | --- |
+| `src/Stage.tsx` | The game's title, controls, hints and score |
+| `src/game/` | Level maps (`levels.ts`), physics and drawing (`engine.ts`), the character (`sprites.ts`) and sound |
+| `src/Workshop.tsx`, `src/Worlds.tsx` | The sections below the game: toys, palettes and install |
+| `src/release.ts` | The version, component list and links. Update it after each release |
+
+`npm run build` in `landing/` writes a static site to `landing/dist/`. Set `SITE_URL` to add the canonical link and share image.
 
 ## Adding a component
 

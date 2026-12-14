@@ -1,0 +1,260 @@
+/* Layout for the landing page. Components are styled by the package. */
+*, ::before, ::after { box-sizing: border-box; }
+html { scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font-body); line-height: 1.75; overflow-x: clip; }
+:where(h1, h2, h3, p, ul, ol, article) { margin: 0; }
+:where(ul, ol) { padding: 0; list-style: none; }
+h1, h2, .h3, .wordmark, .result-title { font-family: var(--font-pixel); font-weight: 400; letter-spacing: 0; text-wrap: balance; }
+h2 { font-size: 56px; line-height: 60px; }
+.h3 { font-size: 24px; line-height: 28px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+a.px-button { text-decoration: none; }
+a:focus-visible, .level-button:focus-visible, .hud-button:focus-visible, .pad-button:focus-visible, .world:focus-visible { outline: 2px dashed var(--ring); outline-offset: 4px; }
+.skip-link { position: absolute; top: -200px; left: 24px; z-index: 100; padding: 8px 16px; border: var(--pixel) solid var(--border); background: var(--primary); color: var(--primary-foreground); text-decoration: none; }
+.skip-link:focus { top: 8px; }
+.muted { color: var(--muted-foreground); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.container { width: 100%; max-width: 1248px; margin-inline: auto; padding-inline: 24px; }
+.section { padding-top: 144px; }
+.section-heading { display: grid; gap: 16px; max-width: 720px; margin-bottom: 48px; }
+.section-heading p { max-width: 34em; font-size: 18px; line-height: 32px; }
+
+/* Header */
+.header { position: sticky; top: 0; z-index: 70; background: var(--background); border-bottom: var(--pixel) solid var(--border); }
+.header-row { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.wordmark { font-size: 24px; text-decoration: none; }
+.header-nav { display: flex; align-items: center; gap: 28px; }
+.header-nav a { text-decoration: none; }
+.header-nav a:hover { text-decoration: underline; }
+
+/* The game */
+.stage { position: relative; height: calc(100svh - 64px); min-height: 480px; overflow: hidden; background: var(--background); border-bottom: var(--pixel) solid var(--border); }
+.stage canvas { position: absolute; top: 0; left: 0; image-rendering: pixelated; }
+.focus-point { position: absolute; width: 1px; height: 1px; top: 0; left: 0; outline: none; }
+.title { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; gap: 24px; padding: clamp(32px, 10svh, 112px) 24px 0; text-align: center; }
+.title h1 { font-size: clamp(44px, 8.4vw, 120px); line-height: .95; }
+.title p { max-width: 35em; font-size: 18px; line-height: 30px; }
+.title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }
+.title-foot { position: absolute; inset: auto 0 12px; width: fit-content; margin-inline: auto; padding: 4px 16px; background: var(--background); font-size: 14px; }
+
+.hud { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: 1fr minmax(0, 440px) 1fr; align-items: start; gap: 12px 24px; max-width: 1392px; margin-inline: auto; padding: 24px; pointer-events: none; }
+.hud > * { pointer-events: auto; }
+.level-nav { display: flex; gap: 8px; }
+.level-button, .hud-button, .pad-button { border: var(--pixel) solid var(--border); background: var(--card); color: var(--card-foreground); font: 500 14px / 1 var(--font-body); cursor: pointer; }
+.level-button { width: 40px; height: 40px; }
+.level-button[aria-current], .hud-button[aria-pressed=true] { background: var(--primary); color: var(--primary-foreground); }
+.level-button:not([aria-current]):hover, .hud-button:not([aria-pressed=true]):hover { background: var(--accent); color: var(--accent-foreground); }
+.hud-status { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.hud-button { height: 40px; padding-inline: 12px; }
+.hud-button.sound { display: grid; place-items: center; width: 40px; padding: 0; }
+.pixel-count { display: flex; align-items: center; gap: 8px; height: 40px; padding-inline: 12px; background: var(--background); font-variant-numeric: tabular-nums; }
+.pixel-count i { width: 14px; height: 14px; border: 2px solid var(--foreground); background: var(--primary); }
+.console { grid-area: 1 / 2; display: grid; gap: 16px; padding: 16px 20px 20px; }
+.console-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.console-title span { font-family: var(--font-pixel); font-size: 22px; line-height: 28px; }
+.console-title code { color: var(--muted-foreground); font: 14px / 1.5 var(--font-body); }
+/* The three blocks sit side by side, as they do in the game. */
+.console [role=group]:has([role=checkbox]) { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.console [role=group]:has([role=checkbox]) > :first-child { flex-basis: 100%; }
+.console .result { display: grid; gap: 12px; }
+.result-title { font-size: 28px; line-height: 32px; }
+.help { grid-area: 2 / 2; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.help p { padding: 4px 12px; background: var(--background); line-height: 24px; text-wrap: balance; }
+.help .keys { color: var(--muted-foreground); font-size: 14px; }
+kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-inline: 2px; border: 1px solid currentColor; font: 14px / 1 var(--font-body); }
+
+.pad { position: absolute; inset: auto 16px 20px; display: none; gap: 12px; }
+.pad-button { display: grid; place-items: center; width: 72px; height: 72px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; box-shadow: var(--pixel-shadow) var(--pixel-shadow) 0 var(--shadow-color); }
+.pad-button:active { background: var(--primary); color: var(--primary-foreground); box-shadow: none; transform: translate(var(--pixel-shadow), var(--pixel-shadow)); }
+.pad-button[data-action=jump] { width: 96px; margin-left: auto; }
+@media (pointer: coarse) {
+  .pad { display: flex; }
+  .help .keys { display: none; }
+}
+
+/* The crucible */
+.crucible { display: block; flex: none; overflow: visible; }
+.hat { animation: hat-drop 240ms steps(4); }
+@keyframes hat-drop { from { transform: translateY(-8px); opacity: 0; } }
+
+/* Workshop */
+.toys { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.toy { grid-column: span 5; display: flex; flex-direction: column; min-width: 0; border: var(--pixel) solid var(--border); background: var(--card); color: var(--card-foreground); }
+.toy[data-wide] { grid-column: span 7; }
+.toy-scene { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 48px; min-height: 336px; padding: 32px; }
+.toy-label { display: grid; gap: 4px; padding: 20px 24px 24px; border-top: 1px solid var(--input); }
+.toy-control { width: 240px; max-width: 100%; display: grid; gap: 12px; }
+.toy [role=status]:empty { display: none; }
+.toy-control p[role=status] { min-height: 28px; display: block; }
+
+.fire { display: flex; align-items: flex-end; gap: 4px; height: 104px; }
+.fire i { width: 16px; background: var(--primary); transition: height 120ms steps(3); }
+.fire i:nth-child(even) { background: var(--foreground); }
+.pet { display: grid; justify-items: center; gap: 12px; padding: 16px 40px; cursor: context-menu; }
+.safe { position: relative; width: 160px; height: 160px; border: 8px solid var(--foreground); background: var(--secondary); }
+.safe::after { content: ''; position: absolute; inset: auto -8px -20px; height: 12px; background: linear-gradient(90deg, var(--foreground) 24px, transparent 0 calc(100% - 24px), var(--foreground) 0); }
+.safe-inside { position: absolute; inset: 0; display: grid; place-items: center; }
+.safe-door { position: absolute; inset: 0; display: grid; place-items: center; background: var(--card); border: 4px solid var(--muted-foreground); transform-origin: left; }
+.safe-door i { width: 48px; height: 48px; background: linear-gradient(var(--primary), var(--primary)) center / 100% 8px no-repeat, linear-gradient(var(--primary), var(--primary)) center / 8px 100% no-repeat; }
+.safe[data-open] .safe-door { transform: scaleX(.12); }
+.safe-toy .toy-control { width: 280px; }
+.bell { transform-origin: 50% 0; }
+.melt { transform-origin: bottom; }
+.melt[data-melted] { transform: translateY(0) scale(1.5, .16); }
+
+.all { margin-top: 96px; }
+.all .h3 { margin-bottom: 24px; font-size: 32px; line-height: 36px; }
+.component-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.component-list a { display: flex; align-items: center; min-height: 40px; padding-inline: 14px; border: 1px solid var(--input); text-decoration: none; }
+.component-list a:hover { background: var(--primary); border-color: var(--border); color: var(--primary-foreground); }
+
+/* Worlds */
+.worlds { display: flex; height: 400px; border: var(--pixel) solid var(--border); background: var(--border); gap: var(--pixel); }
+.world { position: relative; flex: 1; min-width: 0; padding: 0; overflow: hidden; border: 0; background: var(--background); color: var(--foreground); font: inherit; cursor: pointer; }
+.world[aria-pressed=true] { flex-grow: 2.6; }
+.world:focus-visible { outline-offset: -10px; }
+.world-sun { position: absolute; top: 72px; left: calc(50% - 32px); width: 64px; height: 64px; background: var(--card); box-shadow: 0 0 0 8px var(--secondary); }
+.world-ground { position: absolute; inset: auto 0 0; height: 96px; border-top: 4px solid var(--foreground); background: linear-gradient(var(--card) 2px, transparent 0) 0 14px / 100% 16px, var(--secondary); }
+.world .crucible { position: absolute; left: calc(50% - 40px); bottom: 96px; }
+.world-name { position: absolute; inset: auto 8px 20px; justify-self: center; font-family: var(--font-pixel); font-size: 22px; line-height: 28px; }
+.world-name { width: fit-content; margin-inline: auto; padding-inline: 8px; background: var(--background); }
+.world-controls { display: grid; grid-template-columns: auto 1fr 1fr auto; align-items: center; gap: 24px 48px; margin-top: 32px; }
+
+/* Install */
+.install-tabs .px-tab-list { border-bottom: 0; }
+.install-tabs .px-tab { position: relative; z-index: 1; min-width: 64px; }
+.install-tabs .px-tab[data-active], .install-tabs .px-tab[data-active]::after { background: var(--card); }
+.code-and-result { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 24px; margin-top: 32px; }
+.code-result { display: grid; place-items: center; }
+.note { max-width: 68ch; margin-top: 24px; }
+.note code { font-family: inherit; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; }
+.faq h2 { font-size: 40px; line-height: 44px; }
+.faq .px-accordion-trigger { min-height: 56px; }
+.faq .px-accordion-panel { max-width: 68ch; padding-bottom: 20px; }
+.faq .px-accordion-panel[hidden] { padding: 0; }
+
+/* Footer */
+.footer { margin-top: 144px; border-top: var(--pixel) solid var(--border); }
+.footer-row { display: flex; justify-content: space-between; gap: 32px; padding-block: 48px; }
+.footer-note { display: flex; align-items: flex-end; gap: 16px; }
+.footer-nav { display: flex; flex-wrap: wrap; align-content: start; gap: 4px 24px; }
+
+@media (max-width: 999px) {
+  h2 { font-size: 44px; line-height: 48px; }
+  .section { padding-top: 96px; }
+  .footer { margin-top: 96px; }
+  .hud { grid-template-columns: auto minmax(0, 1fr); }
+  .console { grid-area: 2 / 1 / auto / span 2; justify-self: center; width: min(100%, 440px); }
+  .help { grid-area: 3 / 1 / auto / span 2; }
+  .toy, .toy[data-wide] { grid-column: span 12; }
+  .world-controls { grid-template-columns: 1fr 1fr; }
+  .code-and-result, .faq { grid-template-columns: minmax(0, 1fr); }
+  .code-result { min-height: 144px; }
+  .footer-row { display: grid; }
+}
+@media (max-width: 760px) {
+  /* 16px also stops iPhones zooming in on text fields. */
+  body { --text-base: 16px; --text-label: 14px; }
+  h2 { font-size: 36px; line-height: 40px; }
+  .container { padding-inline: 20px; }
+  .section { padding-top: 80px; }
+  .section-heading { margin-bottom: 32px; }
+  .section-heading p, .title p { font-size: 16px; line-height: 28px; }
+  .wide-only, .header-nav .wide-only { display: none; }
+  .title { gap: 16px; padding-inline: 20px; }
+  .title-actions { gap: 12px; }
+  .hud { gap: 12px; padding: 12px; }
+  .level-nav { gap: 4px; }
+  .level-button { width: clamp(32px, 10vw, 40px); }
+  .hud-status { gap: 4px; }
+  .pixel-count { padding-inline: 4px; }
+  .hud-button.sound { width: 44px; }
+  .hud-button.quit { display: none; }
+  .toy-scene { min-height: 280px; padding: 24px 20px; }
+  .toys { gap: 20px; }
+  .worlds { flex-direction: column; height: auto; }
+  .world { flex: none; height: 88px; transition: none; }
+  .world[aria-pressed=true] { height: 208px; }
+  .world-sun { top: 24px; }
+  .world-ground { height: 32px; }
+  .world .crucible { bottom: 32px; left: 24px; }
+  .world-name { inset: auto 16px 44px auto; }
+  .world:not([aria-pressed=true]) .world-sun { display: none; }
+  .world:not([aria-pressed=true]) .crucible { bottom: -22px; }
+  .world-controls { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  .footer-nav a { display: flex; align-items: center; min-height: 44px; }
+}
+@media (pointer: coarse) {
+  .px-button, .px-select, .px-input, .px-toggle, .px-tab, .check-label, .switch-label, .px-menu-item, .component-list a, .level-button, .hud-button { min-height: 44px; }
+  .px-toggle { min-width: 44px; }
+  .px-slider { height: 44px; }
+  .wordmark, .header-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .console { gap: 8px; }
+}
+@media (max-height: 700px) {
+  .console { padding: 12px 16px; }
+  .console-title { display: none; }
+}
+/* A phone on its side */
+@media (max-height: 500px) {
+  .stage { min-height: 300px; }
+  .title { padding-top: 16px; gap: 8px; }
+  .title h1 { font-size: 40px; }
+  .title p { max-width: none; font-size: 14px; line-height: 24px; }
+  .title-foot { display: none; }
+  /* Hint on the left, controls in the middle, score on the right, and the game below. */
+  .hud { grid-template-columns: 1fr minmax(0, 300px) 1fr; gap: 0 12px; padding: 6px 12px; }
+  .level-nav, .help .keys, .console .px-component-note { display: none; }
+  .help, .console { grid-row: 1; width: auto; justify-self: stretch; }
+  .help { grid-column: 1; justify-items: start; text-align: left; }
+  .console { grid-column: 2; padding: 6px 12px 10px; }
+  .hud-status { grid-column: 3; }
+  .help p { padding: 0 4px; font-size: 14px; line-height: 20px; }
+  .result-title { font-size: 20px; line-height: 24px; }
+  .console .result { gap: 6px; line-height: 1.4; }
+  .pad { inset-inline: 8px; bottom: 6px; }
+  .pad-button, .pad-button[data-action=jump] { width: 60px; height: 52px; }
+}
+@media (max-height: 760px) and (min-height: 501px) and (min-width: 761px) {
+  .title { padding-top: 32px; gap: 16px; }
+  .title h1 { font-size: 72px; }
+  .hud { padding-block: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .title > *, .console, .help { animation: step-in 240ms steps(4) backwards; }
+  .title > :nth-child(2) { animation-delay: 80ms; }
+  .title > :nth-child(3) { animation-delay: 160ms; }
+  @keyframes step-in { from { transform: translateY(16px); } }
+  .world { transition: flex-grow 320ms steps(6); }
+  .world:not([aria-pressed=true]):hover .crucible, .toy:hover .toy-scene > .crucible { animation: hop 400ms steps(6); }
+  .safe-door { transition: transform 480ms steps(6); }
+  .safe[data-wrong] { animation: shake 240ms steps(4); }
+  .melt { transition: transform 640ms steps(8); }
+  .bell.ringing { animation: ring 900ms steps(12); }
+  .do-hop { animation: hop 600ms steps(8) 2; }
+  .do-spin { animation: spin 640ms steps(8); }
+  .do-nap { animation: snooze 1600ms steps(4) 3; }
+  .do-pat { animation: pat 320ms steps(4) 3; }
+  @keyframes hop { 50% { transform: translateY(-40px); } }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+  @keyframes snooze { 50% { transform: scaleY(.94) translateY(4px); } }
+  @keyframes pat { 50% { transform: translateY(6px) scaleY(.94); } }
+  @keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  @keyframes ring { 15%, 55% { transform: rotate(22deg); } 35%, 75% { transform: rotate(-18deg); } }
+
+  /* Sections step in as they arrive, where the browser can do it without a script. */
+  @supports (animation-timeline: view()) {
+    .toy, .worlds, .section-heading { animation: arrive steps(6) both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes arrive { from { opacity: 0; translate: 0 48px; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hat { animation: none; }
+}
