@@ -1,12 +1,12 @@
 ---
-description: A button with a pixel border and a hard shadow.
+description: A button with a pixel border. Primary buttons cast a hard shadow.
 ---
 
 # Button
 
 {% @pixel-foundry/demo demo="button" %}
 
-A button with a pixel border and a hard shadow. When pressed, it moves into its own shadow.
+A button with a pixel border. Primary (the default) and danger buttons cast a hard shadow. When pressed, the face darkens and the shadow flattens to 1px. The button doesn't move, so it stays in line with the buttons next to it. Secondary, outline and ghost buttons are flat.
 
 ## Import
 

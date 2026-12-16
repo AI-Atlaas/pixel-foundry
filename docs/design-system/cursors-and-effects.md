@@ -18,6 +18,8 @@ Pixel Foundry includes five bitmap cursors, drawn as 16×16 SVGs in the current 
 
 Each cursor falls back to the matching system cursor. On touch screens (`pointer: coarse`), the browser's default cursor is used.
 
+`styles.css` puts the cursors on Pixel Foundry's own controls. The arrow on the page, and the cursors on your own links, buttons and fields, come from the optional `base.css`. See [Installation](../getting-started/installation.md#what-each-stylesheet-changes).
+
 To turn pixel cursors off:
 
 ```ts

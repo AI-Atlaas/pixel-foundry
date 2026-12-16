@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import '@ai-atlaas/pixel-foundry/styles.css';
+import '@ai-atlaas/pixel-foundry/base.css';
 import '@ai-atlaas/pixel-foundry/themes/night-garden.css';
 import './site.css';
 import { App } from './App';

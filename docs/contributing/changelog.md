@@ -4,6 +4,32 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Breaking**
+
+* `styles.css` no longer styles the rest of your page. The `body` background, text and font size, and the pixel cursors on your own links, buttons and fields, moved to a new optional stylesheet, `@ai-atlaas/pixel-foundry/base.css`. To keep the old look, import it after `styles.css`. Pixel Foundry's own controls still get their cursors without it.
+* `--type-scale` is gone. Every size now comes from a fixed scale in whole pixels. `--text-base`, `--text-label`, `--text-small` and `--text-meta` still work.
+
+**Added**
+
+* Geist Sans, bundled as a Latin subset under the SIL Open Font License, with its license in `fonts/GeistSans-OFL.txt`.
+* `--font-mono` for code, commands and small labels. Presets can set it with `fontMono`.
+* `--line` and `--line-faint`: quieter borders for surfaces and dividers, mixed from the ink and the background in every palette.
+* Scales in `styles.css` for type (`--text-2xs` to `--text-display`), line height (`--leading-*`), weight (`--weight-*`), space (`--space-1` to `--space-10`), control heights (`--control-sm`, `-md`, `-lg`), motion (`--motion-fast`, `--motion-base`) and `--focus-offset`.
+
+**Changed**
+
+* Every palette now reads in Geist Sans, at a light weight for text of 16px and up. Night Garden used Geist Mono and the other palettes used IBM Plex Mono. Code blocks and commands use Geist Mono.
+* A pressed button no longer moves. Its face darkens and its shadow flattens to 1px, so it stays in line with the buttons next to it.
+* Only primary and danger buttons and floating layers (popups, menus, dialogs, drawers, toasts) cast a hard shadow. Secondary, outline and ghost buttons, cards, code blocks, avatars, slider thumbs and tooltips are flat.
+* The default shadow offset is 3px instead of 4px.
+* Cards, code blocks, scroll areas, toolbars, menubars, fieldsets, collapsible panels, separators, tab rows and accordion rows use the quieter `--line` border. Controls keep the strong ink border.
+* Sizes, gaps and padding moved onto the new scales. For example, radio buttons are 20px to sit better beside 24px checkboxes, dialog titles are 32px, and accordion rows are at least 56px tall.
+* Reading text in the accordion and dialog descriptions uses a line height of 1.6 instead of 1.75 to 1.8.
+* Focus outlines sit 3px from the control everywhere, or 4px inside it where the control would clip them.
+* Hover colors only apply on devices with a real pointer, so they no longer stick after a tap on a phone.
+
 ## 0.5.1 (2026-12-14)
 
 **Fixed**

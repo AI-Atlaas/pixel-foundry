@@ -40,7 +40,7 @@ The tables below come straight from `src/theme.ts`.
 
 _Mint pixels after midnight_
 
-Fonts: **Geist Pixel** for headings and **Geist Mono** for body text and controls.
+Fonts: **Geist Pixel** for headings. Like every palette, it uses **Geist Sans** for body text and controls, and **Geist Mono** for code.
 
 | Token | Light | Dark |
 | --- | --- | --- |

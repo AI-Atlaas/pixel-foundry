@@ -33,6 +33,7 @@
       "import": "./dist/theme.js"
     },
     "./styles.css": "./dist/styles.css",
+    "./base.css": "./dist/base.css",
     "./themes/*": "./dist/themes/*",
     "./fonts/*": "./dist/fonts/*",
     "./package.json": "./package.json"

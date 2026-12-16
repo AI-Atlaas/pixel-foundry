@@ -39,9 +39,10 @@ Requires Node.js 20 or newer.
 │   └── theme.ts          palettes, tokens(), applyTheme(), presetCSS() (no React)
 ├── styles/
 │   ├── components.css    all component styles (becomes dist/styles.css)
+│   ├── base.css          optional page styles (becomes dist/base.css)
 │   └── fonts/            font files + OFL licenses
 ├── scripts/
-│   ├── build-styles.mjs      writes dist/styles.css, fonts and themes
+│   ├── build-styles.mjs      writes dist/styles.css, dist/base.css, fonts and themes
 │   ├── build-covers.mjs      draws the cover images from covers/
 │   ├── covers/               the cover page, made with the package's components
 │   ├── prepare-release.mjs   bumps the version and dates the changelog

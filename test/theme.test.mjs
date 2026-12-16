@@ -46,8 +46,24 @@ test('preset CSS has light and dark blocks', () => {
 test('presets can set their own fonts', () => {
   const night = tokens({ ...defaults, preset: 'night-garden' });
   assert.match(night['--font-pixel'], /^"Geist Pixel"/);
-  assert.match(night['--font-body'], /^"Geist Mono"/);
   const parchment = tokens({ ...defaults, preset: 'parchment' });
   assert.equal(parchment['--font-pixel'], '"Pixelify Sans", monospace');
-  assert.equal(parchment['--font-body'], '"IBM Plex Mono", monospace');
+});
+
+test('every preset reads in Geist Sans and shows code in Geist Mono by default', () => {
+  for (const p of presets) {
+    const t = tokens({ ...defaults, preset: p.id });
+    assert.match(t['--font-body'], /^"Geist Sans"/, p.id);
+    assert.match(t['--font-mono'], /^"Geist Mono"/, p.id);
+  }
+});
+
+test('quiet lines sit between the background and the ink', () => {
+  for (const p of presets) for (const dark of [false, true]) {
+    const t = tokens({ ...defaults, preset: p.id, dark });
+    const strong = ratio(t['--border'], t['--background']);
+    const line = ratio(t['--line'], t['--background']);
+    const faint = ratio(t['--line-faint'], t['--background']);
+    assert.ok(strong > line && line > faint && faint > 1, `${p.id} ${dark ? 'dark' : 'light'}: ${strong.toFixed(2)} / ${line.toFixed(2)} / ${faint.toFixed(2)}`);
+  }
 });
