@@ -1,17 +1,18 @@
 ---
-description: Fonts, sizes and hierarchy.
+description: Fonts, sizes, weights and hierarchy.
 ---
 
 # Typography
 
-## Two typefaces, two jobs
+## Three typefaces, three jobs
 
 | Token | Used for | Night Garden | Other palettes |
 | --- | --- | --- | --- |
 | `--font-pixel` | Headings, dialog titles, display text | **Geist Pixel** | **Pixelify Sans** |
-| `--font-body` | Body copy, labels, controls, code | **Geist Mono** | **IBM Plex Mono** |
+| `--font-body` | Body copy, labels, controls | **Geist Sans** | **Geist Sans** |
+| `--font-mono` | Code, commands, small labels and metadata | **Geist Mono** | **Geist Mono** |
 
-Each palette sets its own pair. All four fonts are bundled with the package and load through `@font-face` in `styles.css`. See [Fonts](../resources/fonts.md) for licenses.
+All five fonts are bundled with the package and load through `@font-face` in `styles.css`. IBM Plex Mono stays as a fallback for `--font-mono`. See [Fonts](../resources/fonts.md) for licenses.
 
 Use the pixel face sparingly. Long paragraphs in a pixel font are hard to read, so keep it for the top of the hierarchy:
 
@@ -28,7 +29,19 @@ h1, h2, .display { font-family: var(--font-pixel); }
 | Small text | 12px | 12px | `--text-small` |
 | Metadata | 11px | 10px | `--text-meta` |
 
-Reading text uses a line height of about 1.75.
+For your own layouts, the full scale runs from `--text-2xs` (10px) to `--text-display` (64px). Every step is a whole number of pixels. See [Design tokens](tokens.md#scales).
+
+## Weight and line height
+
+Geist Sans is a variable font, so one file covers every weight.
+
+| Weight | Token | Use it for |
+| --- | --- | --- |
+| 300 | `--weight-light` | Reading text of 16px and up: paragraphs, descriptions, accordion answers |
+| 400 | `--weight-regular` | Text under 16px, fields, menus, and text on busy backgrounds |
+| 500 | `--weight-medium` | Buttons, labels, accordion questions, badges |
+
+Light text gets thin at small sizes, so keep it for 16px and up. Reading text uses a line height of 1.6 (`--leading-body`), controls 1.35 (`--leading-snug`) and headings 1.15 (`--leading-tight`).
 
 ## Density
 
@@ -48,7 +61,8 @@ Override the tokens after importing the styles:
 ```css
 :root {
   --font-pixel: "Press Start 2P", monospace;
-  --font-body: "JetBrains Mono", monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 ```
 

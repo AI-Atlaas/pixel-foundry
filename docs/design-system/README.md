@@ -12,10 +12,10 @@ The pixel feel should survive a font change. It comes from shape, not typography
 
 * **Square silhouettes.** `--radius` is `0px`.
 * **Integer borders.** `--pixel` is 1, 2 or 3 CSS pixels and sets the main component borders.
-* **Hard shadows.** `--pixel-shadow` is an offset from 0 to 8px with zero blur.
+* **Hard shadows, used sparingly.** `--pixel-shadow` is an offset from 0 to 8px with zero blur. Only primary buttons and floating layers (menus, popovers, dialogs, drawers, toasts) cast one, so they stand out.
 * **Bitmap details.** Icons, cursors and focus outlines sit on a pixel grid and render with `crispEdges`.
 
-Border width and shadow depth are separate settings on purpose: thick borders don't have to mean deep shadows. Small secondary rules and separators stay thin to keep the hierarchy readable. Note that `--pixel` doesn't resample the whole page or every decorative graphic.
+Border width and shadow depth are separate settings on purpose: thick borders don't have to mean deep shadows. Controls keep the strong ink border. Cards, code blocks, dividers and other surfaces use the quieter `--line`, so the controls stay the loudest thing on the page. Note that `--pixel` doesn't resample the whole page or every decorative graphic.
 
 ## 2. A small, semantic palette
 
@@ -25,11 +25,11 @@ See [Palettes](palettes.md) and [Design tokens](tokens.md).
 
 ## 3. Pixel display, readable body
 
-The pixel font (**Pixelify Sans**, or **Geist Pixel** in Night Garden) is for headings and display text only. A monospaced font (**IBM Plex Mono**, or **Geist Mono** in Night Garden) carries labels, controls, code and body copy. Long paragraphs in a pixel font are tiring to read, so the display face stays at the top of the hierarchy. See [Typography](typography.md).
+The pixel font (**Pixelify Sans**, or **Geist Pixel** in Night Garden) is for headings and display text only. **Geist Sans** carries body copy, labels and controls, at a light weight for reading text. **Geist Mono** is for code, commands and small labels. Long paragraphs in a pixel or monospaced font are tiring to read, so those faces stay where they help. See [Typography](typography.md).
 
 ## 4. Tactile, honest interaction
 
-* A pressed button **moves into its own shadow**.
+* A pressed button **sinks in place**: its face darkens and its shadow flattens, but it doesn't move, so it stays in line with the buttons beside it.
 * Selected controls use a fill, an indicator, or both. Meaning never depends on color alone.
 * Focus is a **dashed, offset outline** that wrappers never clip.
 * Animation is never required for meaning, and it switches off when the user asks for reduced motion.

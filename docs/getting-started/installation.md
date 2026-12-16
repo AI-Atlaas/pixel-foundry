@@ -21,6 +21,7 @@ description: Requirements and framework-specific setup.
 | `@ai-atlaas/pixel-foundry` | React components, `Icon`, `ClickEffects` and the theme helpers |
 | `@ai-atlaas/pixel-foundry/theme` | Theme helpers only. No React, so you can use them on the server or in build scripts |
 | `@ai-atlaas/pixel-foundry/styles.css` | Component styles and `@font-face` rules |
+| `@ai-atlaas/pixel-foundry/base.css` | Optional page styles: background, reading text and pixel cursors on the whole page |
 | `@ai-atlaas/pixel-foundry/themes/<name>.css` | One palette: light tokens on `:root`, dark tokens on `.dark` |
 | `@ai-atlaas/pixel-foundry/fonts/*` | The font files and their licenses |
 
@@ -31,6 +32,7 @@ Import the CSS in your root layout:
 ```tsx
 // app/layout.tsx
 import '@ai-atlaas/pixel-foundry/styles.css';
+import '@ai-atlaas/pixel-foundry/base.css'; // optional, see below
 import '@ai-atlaas/pixel-foundry/themes/night-garden.css';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,6 +53,7 @@ The component bundle is marked `"use client"`, so you can render Pixel Foundry c
 ```tsx
 // src/main.tsx
 import '@ai-atlaas/pixel-foundry/styles.css';
+import '@ai-atlaas/pixel-foundry/base.css'; // optional, see below
 import '@ai-atlaas/pixel-foundry/themes/night-garden.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -75,15 +78,19 @@ body {
 }
 ```
 
-## What the stylesheet sets globally
+## What each stylesheet changes
 
-`styles.css` is mostly scoped to `px-*` classes, but it also sets a few global rules so the whole page matches the theme:
+`styles.css` only styles Pixel Foundry's own `px-*` classes. It doesn't change the rest of your page. It also defines:
 
-* `body`: background, text color, base font size (16px desktop, 14px mobile), and the pixel arrow cursor.
-* Pixel cursors on links, buttons, text fields and disabled controls.
-* `@font-face` for **Pixelify Sans**, **IBM Plex Mono**, **Geist Pixel** and **Geist Mono**. Browsers only download the ones your palette uses.
+* the scales the components use: `--text-*`, `--space-*`, `--weight-*`, `--leading-*`, `--control-*` and `--motion-*` (see [Design tokens](../design-system/tokens.md)),
+* `@font-face` for **Geist Sans**, **Geist Mono**, **Geist Pixel**, **Pixelify Sans** and **IBM Plex Mono**. Browsers only download the ones your page uses.
 
-To keep your own body styles, import your stylesheet **after** Pixel Foundry's.
+`base.css` is optional. Import it to give the whole page the Pixel Foundry look:
+
+* `body`: background, text color, the reading font at its light weight, base font size (16px desktop, 14px mobile) and line height, and the pixel arrow cursor.
+* Pixel cursors on every link, button, text field and disabled control, not only Pixel Foundry's.
+
+Leave it out if your app has its own page styles. The components look the same either way. To keep some of your own body styles with it, import your stylesheet **after** Pixel Foundry's.
 
 {% hint style="warning" %}
 Import only **one** theme file. Each one defines the same variables, so the last one imported wins.

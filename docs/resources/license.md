@@ -17,6 +17,7 @@ Pixel Foundry's code, styles, theme definitions and original cursor artwork are 
 | [IBM Plex Mono](https://github.com/IBM/plex) | SIL OFL 1.1 | `fonts/Plex-OFL.txt` |
 | [Geist Pixel](https://github.com/vercel/geist-font) | SIL OFL 1.1 | `fonts/GeistPixel-OFL.txt` |
 | [Geist Mono](https://github.com/vercel/geist-font) | SIL OFL 1.1 | `fonts/GeistMono-OFL.txt` |
+| [Geist Sans](https://github.com/vercel/geist-font) | SIL OFL 1.1 | `fonts/GeistSans-OFL.txt` |
 
 The npm package includes `LICENSE`, `NOTICE.md` and the font license files, so installing it keeps every notice in place.
 

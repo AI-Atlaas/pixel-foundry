@@ -6,7 +6,7 @@ description: The open-source typefaces bundled with Pixel Foundry.
 
 All fonts are self-hosted: they ship inside the package at `@ai-atlaas/pixel-foundry/fonts/` and load from your own domain, with no external font service.
 
-Each palette uses one pair. **Night Garden** uses Geist Pixel and Geist Mono; the other palettes use Pixelify Sans and IBM Plex Mono. A browser only downloads the fonts the page actually uses.
+Every palette reads in **Geist Sans** and shows code in **Geist Mono**. For headings, **Night Garden** uses Geist Pixel and the other palettes use Pixelify Sans. IBM Plex Mono is a fallback for code. A browser only downloads the fonts the page actually uses.
 
 ## Pixelify Sans
 
@@ -23,7 +23,7 @@ Each palette uses one pair. **Night Garden** uses Geist Pixel and Geist Mono; th
 
 | | |
 | --- | --- |
-| Role | Body text, labels, controls, code (`--font-body`) in every palette except Night Garden |
+| Role | Fallback for code (`--font-mono`), after Geist Mono |
 | File | `fonts/plex-latin.ttf` (Latin subset, ~129 KB) |
 | Weights | 400 |
 | Author | IBM Corp. ("Plex" is a Reserved Font Name) |
@@ -45,12 +45,23 @@ Each palette uses one pair. **Night Garden** uses Geist Pixel and Geist Mono; th
 
 | | |
 | --- | --- |
-| Role | Body text, labels, controls, code (`--font-body`) in Night Garden |
+| Role | Code, commands and small labels (`--font-mono`) in every palette |
 | File | `fonts/geist-mono-latin.woff2` (Latin subset, ~23 KB) |
 | Weights | 400–600 (variable) |
 | Author | The Geist Project Authors (Vercel) |
 | Source | [github.com/vercel/geist-font](https://github.com/vercel/geist-font), via [Google Fonts](https://fonts.google.com/specimen/Geist+Mono) |
 | License | SIL Open Font License 1.1 (`fonts/GeistMono-OFL.txt`) |
+
+## Geist Sans
+
+| | |
+| --- | --- |
+| Role | Body text, labels and controls (`--font-body`) in every palette |
+| File | `fonts/geist-sans-latin.woff2` (Latin subset, ~33 KB) |
+| Weights | 100–900 (variable). Pixel Foundry uses 300, 400 and 500 |
+| Author | The Geist Project Authors (Vercel) |
+| Source | [github.com/vercel/geist-font](https://github.com/vercel/geist-font), via the [`geist`](https://www.npmjs.com/package/geist) npm package |
+| License | SIL Open Font License 1.1 (`fonts/GeistSans-OFL.txt`) |
 
 ## What the license allows
 
@@ -64,6 +75,6 @@ The bundled files are **Latin subsets**. For other scripts, install the full fon
 
 ```css
 :root {
-  --font-body: "IBM Plex Mono", "IBM Plex Sans Arabic", monospace;
+  --font-body: "Geist Sans", "IBM Plex Sans Arabic", sans-serif;
 }
 ```

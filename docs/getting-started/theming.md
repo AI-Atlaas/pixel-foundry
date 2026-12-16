@@ -63,7 +63,7 @@ Any setting you leave out uses the default:
 | `preset` | `'night-garden'` |
 | `dark` | `true` |
 | `pixel` | `2` |
-| `shadow` | `4` |
+| `shadow` | `3` |
 | `density` | `'comfortable'` |
 | `accent` | `''` (preset color) |
 | `pixelCursor` | `true` |
