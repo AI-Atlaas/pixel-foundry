@@ -1,6 +1,6 @@
 // The game world. React owns the controls and the text; this file owns the physics and the drawing.
 import { columns, levels, rows, startControls, type Controls } from './levels';
-import { crucible, eachRun, hats } from './sprites';
+import { crucibleColors, crucibleFace, crucibleOutlined, eachRun, hats } from './sprites';
 
 const tile = 16;
 const worldWidth = columns * tile;
@@ -597,10 +597,10 @@ export class Game {
     const stride = moving ? Math.floor(this.walked / 6) % 2 : 0;
     const breathe = !this.reducedMotion && !moving && player.grounded && Math.sin(time * 3) > 0.4 ? 1 : 0;
     const x = Math.round(player.x) - 2;
-    const y = Math.round(player.y) + body.height - crucible.length - 2 + breathe - (moving ? stride : 0);
-    const palette: Record<string, string> = { f: colors.fg, b: colors.bg, p: colors.primary };
+    const y = Math.round(player.y) + body.height - crucibleOutlined.length - 2 + breathe - (moving ? stride : 0);
+    const palette = crucibleColors({ primary: colors.primary }, this.dark);
     const empty = this.pouring > 0.9;
-    eachRun(crucible, (px, py, width, color) => { if (color !== 'p' || !empty) rect(x + px, y + py, width, 1, palette[color]); });
+    eachRun(crucibleOutlined, (px, py, width, color) => { if (!'pld'.includes(color) || !empty) rect(x + px, y + py, width, 1, palette[color]); });
     // Eyes follow the walk, or the pointer when standing still.
     let lookX = player.facing;
     let lookY = 0;
@@ -609,12 +609,13 @@ export class Game {
       lookY = Math.max(-1, Math.min(1, Math.round((this.pointer.y / this.view.scale + cameraY - player.y) / 60)));
     }
     const blink = !this.reducedMotion && time % 3.4 < 0.12;
-    for (const eye of [5, 9]) rect(x + eye + lookX, y + 6 + lookY + (blink ? 1 : 0), 2, blink ? 1 : 3, colors.bg);
+    for (const eye of crucibleFace.eyes) rect(x + eye + lookX, y + crucibleFace.eyeY + lookY + (blink ? 1 : 0), 1, blink ? 1 : 2, palette.o);
     // Feet
     const ground = Math.round(player.y) + body.height;
     const lift = player.grounded ? 0 : 1;
-    rect(x + 4 - (stride ? 1 : 0), ground - 3 - lift, 3, 3 - (stride ? 1 : 0), colors.primary);
-    rect(x + 9 + (stride ? 1 : 0), ground - 3 + lift, 3, 3 - lift, colors.primary);
+    const [left, right] = crucibleFace.feet;
+    rect(x + left - (stride ? 1 : 0), ground - 3 - lift, 3, 3 - (stride ? 1 : 0), palette.e);
+    rect(x + right + (stride ? 1 : 0), ground - 3 + lift, 3, 3 - lift, palette.e);
     const hat = hats[this.hat]?.rows ?? [];
     if (hat.length) eachRun(hat, (px, py, width, color) => rect(x + px, y + 3 - hat.length + py, width, 1, palette[color]));
   }

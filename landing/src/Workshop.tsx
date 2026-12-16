@@ -5,40 +5,59 @@ import {
 import { Crucible } from './Crucible';
 import { hats } from './game/sprites';
 import { components, links } from './release';
+import { Section, SectionHeading } from './Section';
 
 export function Workshop({ hat, onHat }: { hat: string; onHat: (hat: string) => void }) {
   const [crown, setCrown] = useState(false);
 
   return (
-    <section className="container section" id="workshop">
-      <div className="section-heading">
-        <h2>Poke around the workshop</h2>
-        <p>Six more components, each wired to the crucible. Nothing here can break. Almost nothing.</p>
-      </div>
-      <div className="toys">
-        <Wardrobe hat={hat} onHat={onHat} crown={crown} />
-        <Furnace />
-        <Pet hat={hat} />
-        <Safe open={crown} onOpen={() => { setCrown(true); onHat('crown'); }} />
-        <Danger hat={hat} />
-        <Bell />
-      </div>
-      <div className="all">
-        <h3 className="h3">All {components.length} components</h3>
-        <ul className="component-list">
-          {components.map((name) => <li key={name}><a href={links.component(name)}>{name}</a></li>)}
+    <>
+      <Section id="workshop">
+        <SectionHeading tag="Workshop" title="Poke around the workshop">
+          Six more components, each wired to the crucible. Nothing here can break. Almost nothing.
+        </SectionHeading>
+        <div className="toys">
+          <Wardrobe hat={hat} onHat={onHat} crown={crown} />
+          <Furnace />
+          <Pet hat={hat} />
+          <Safe open={crown} onOpen={() => { setCrown(true); onHat('crown'); }} />
+          <Danger hat={hat} />
+          <Bell />
+        </div>
+      </Section>
+      <Section id="components">
+        <SectionHeading tag="Components" title={`All ${components.length} components`}>
+          Each one is a Base UI primitive with the pixel look on top. Open any of them for its docs and examples.
+        </SectionHeading>
+        <ul className="component-grid">
+          {components.map((name) => (
+            <li key={name}>
+              <a href={links.component(name)}>
+                <span>{name}</span>
+                <small>{kindOf(name)}</small>
+              </a>
+            </li>
+          ))}
         </ul>
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }
+
+const kinds: Record<string, string[]> = {
+  Action: ['Button', 'Copy button', 'Toggle', 'Toggle group', 'Toolbar'],
+  Input: ['Autocomplete', 'Checkbox', 'Checkbox group', 'Combobox', 'Fieldset', 'Number field', 'OTP field', 'Radio group', 'Range slider', 'Select', 'Slider', 'Switch'],
+  Menu: ['Context menu', 'Menubar', 'Navigation menu'],
+  Overlay: ['Alert dialog', 'Drawer', 'Modal', 'Popover', 'Preview card', 'Toast', 'Tooltip'],
+};
+const kindOf = (name: string) => Object.keys(kinds).find((kind) => kinds[kind].includes(name)) ?? 'Display';
 
 function Toy({ name, text, wide, className = '', children }: { name: string; text: string; wide?: boolean; className?: string; children: ReactNode }) {
   return (
     <article className={`toy ${className}`} data-wide={wide || undefined}>
       <div className="toy-scene">{children}</div>
       <div className="toy-label">
-        <h3 className="h3">{name}</h3>
+        <h3>{name}</h3>
         <p>{text}</p>
       </div>
     </article>

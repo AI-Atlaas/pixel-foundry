@@ -5,7 +5,10 @@ import {
 import { Game, type Action, type Sound } from './game/engine';
 import { levels, pixelsPerLevel, startControls, type Controls } from './game/levels';
 import { playSound } from './game/sound';
-import { components, installCommand, links } from './release';
+import { components, installCommand, version } from './release';
+
+// Base UI is a peer dependency, so npm 7 and newer install it along with the package.
+const shortInstall = 'npm i @ai-atlaas/pixel-foundry';
 import { loadOtherFonts, tokensFor, type Theme } from './theme';
 
 type Mode = 'title' | 'playing' | 'won' | 'finished';
@@ -160,13 +163,17 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
 
       {mode === 'title' ? (
         <div className="title">
-          <h1>Play the components</h1>
-          <p>
+          <p className="hero-chip">{version} · MIT · React 18 and 19</p>
+          <h1 className="slabs"><span>Play the</span> <span>components</span></h1>
+          <p className="hero-lede">
             Pixel Foundry is a pixel-art component library for React. Its real switches, sliders and checkboxes run this game.
           </p>
           <div className="title-actions">
             <PixelButton size="lg" onClick={start}>Start game</PixelButton>
-            <PixelButton size="lg" variant="outline" nativeButton={false} render={<a href="#install" />}>Skip to install</PixelButton>
+            <div className="hero-command">
+              <code><span aria-hidden="true">$ </span>{shortInstall}</code>
+              <PixelCopyButton variant="ghost" size="sm" text={shortInstall} aria-label="Copy install command">Copy</PixelCopyButton>
+            </div>
           </div>
         </div>
       ) : (
@@ -234,7 +241,6 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
           <PadButton action="jump" label="Jump" game={game} turn={270} />
         </div>
       )}
-      {mode === 'title' && <p className="title-foot">Free, MIT-licensed. <a href={links.docs}>Read the docs</a></p>}
     </section>
   );
 }
