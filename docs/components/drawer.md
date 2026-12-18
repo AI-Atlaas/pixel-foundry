@@ -6,7 +6,7 @@ description: A side panel at the end of the page.
 
 {% @pixel-foundry/demo demo="drawer" %}
 
-A side panel that opens on the right and can be swiped closed on touch devices. On [right-to-left pages](../design-system/accessibility.md#right-to-left-pages) it opens on the left. It renders its own trigger button.
+A side panel that opens on the right and can be swiped closed on touch devices. On [right-to-left pages](../getting-started/languages.md#right-to-left-pages) it opens on the left. It renders its own trigger button.
 
 ## Import
 

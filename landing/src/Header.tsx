@@ -8,6 +8,7 @@ const sections = [
   { href: '#workshop', label: 'Workshop' },
   { href: '#components', label: 'Components' },
   { href: '#worlds', label: 'Palettes' },
+  { href: '#languages', label: 'Languages' },
   { href: '#faq', label: 'FAQ' },
 ];
 

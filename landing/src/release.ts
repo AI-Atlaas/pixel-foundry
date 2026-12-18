@@ -15,6 +15,7 @@ const repo = 'https://github.com/AI-Atlaas/pixel-foundry';
 export const links = {
   docs,
   quickStart: `${docs}/getting-started/quick-start`,
+  languages: `${docs}/getting-started/languages`,
   components: `${docs}/components/components`,
   component: (page: string) => `${docs}/components/${page}`,
   github: repo,

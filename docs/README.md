@@ -25,6 +25,7 @@ import { PixelButton } from '@ai-atlaas/pixel-foundry';
 * **shadcn-compatible tokens.** The color variables use the same names as shadcn/ui, so existing shadcn components pick up the palette too. See [Design tokens](design-system/tokens.md).
 * **Adjustable pixel geometry:** border width, shadow depth and control density are system-wide settings.
 * **Self-hosted open fonts** (Geist Sans, Geist Mono, Geist Pixel, Pixelify Sans and IBM Plex Mono) and **Pixelarticons** UI icons. See [Resources](resources/fonts.md).
+* **Many languages.** Right-to-left layout, and open pixel fonts for Arabic, Persian, Japanese and Chinese titles. See [Languages](getting-started/languages.md).
 * **Runtime theming** with `applyTheme()`, or static CSS files with no JavaScript.
 
 ## How it is built

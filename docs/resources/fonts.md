@@ -71,10 +71,4 @@ Pixel Foundry ships the license files next to the fonts. If you copy the fonts e
 
 ## Other scripts and languages
 
-The bundled files are **Latin subsets**. For other scripts, install the full font families and override the tokens:
-
-```css
-:root {
-  --font-body: "Geist Sans", "IBM Plex Sans Arabic", sans-serif;
-}
-```
+The bundled files are **Latin subsets**. [Languages](../getting-started/languages.md#pixel-fonts-for-titles) lists open pixel fonts for Arabic, Japanese, Chinese and others, and shows how to add one.

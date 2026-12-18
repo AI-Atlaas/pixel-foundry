@@ -1,5 +1,5 @@
 // The styles must work in right-to-left pages, so they use logical properties (inline-start, inline-end)
-// instead of left and right. See "Right-to-left pages" in docs/design-system/accessibility.md.
+// instead of left and right. See "Right-to-left pages" in docs/getting-started/languages.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

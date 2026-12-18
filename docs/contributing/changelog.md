@@ -8,7 +8,7 @@ description: Release history.
 
 **Added**
 
-* A guide to [right-to-left pages](../design-system/accessibility.md#right-to-left-pages).
+* A [Languages](../getting-started/languages.md) guide: right-to-left pages, pixel fonts for Arabic, Persian, Japanese and Chinese titles, and the built-in text that is still in English.
 
 **Changed**
 

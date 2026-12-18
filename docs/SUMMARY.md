@@ -7,6 +7,7 @@
 * [Quick start](getting-started/quick-start.md)
 * [Installation](getting-started/installation.md)
 * [Theming](getting-started/theming.md)
+* [Languages](getting-started/languages.md)
 
 ## Components
 

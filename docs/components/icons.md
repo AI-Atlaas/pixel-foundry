@@ -22,7 +22,7 @@ import { Icon } from '@ai-atlaas/pixel-foundry';
 
 Icons are decorative (`aria-hidden`). When an icon is a button's only content, give the button an `aria-label`.
 
-`arrow`, `external` and `book` turn around on [right-to-left pages](../design-system/accessibility.md#right-to-left-pages). The other icons keep their shape.
+`arrow`, `external` and `book` turn around on [right-to-left pages](../getting-started/languages.md#right-to-left-pages). The other icons keep their shape.
 
 ## Available names
 

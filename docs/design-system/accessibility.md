@@ -19,28 +19,7 @@ description: What Pixel Foundry handles, and what stays your responsibility.
 * **Alternatives for hard-to-reach gestures.** `PixelContextMenu` also renders a menu button, because right-click isn't available to everyone. `PixelAlertDialog` focuses **Cancel** first.
 * **Reduced motion.** Button transitions and click sparks turn off when the user prefers reduced motion.
 * **Touch.** Pixel cursors and click sparks are skipped on touch devices.
-
-## Right-to-left pages
-
-For Arabic, Hebrew, Persian and other right-to-left languages, set the direction on `<html>` and wrap the app in Base UI's `DirectionProvider`:
-
-```html
-<html lang="ar" dir="rtl">
-```
-
-```tsx
-import { DirectionProvider } from '@base-ui/react/direction-provider';
-
-<DirectionProvider direction="rtl">
-  <App />
-</DirectionProvider>
-```
-
-You need both. `dir` mirrors the layout, and the provider mirrors arrow keys, sliders, popups and the drawer's swipe. Set `dir` on `<html>` rather than on a part of the page, because popups and dialogs render at the end of `<body>`.
-
-Code blocks and one-time codes stay left to right. Mirrored switches, meters and icons use the CSS `:dir()` selector, which needs Chrome or Edge 120, Safari 16.4 or Firefox 49.
-
-The bundled fonts only cover Latin letters, so also [add a font](../resources/fonts.md#other-scripts-and-languages) for your language. Some built-in text, such as "Cancel" in the alert dialog, is still in English.
+* **Right-to-left pages.** Layout, arrow keys and swipes are mirrored for languages such as Arabic and Hebrew. See [Languages](../getting-started/languages.md#right-to-left-pages).
 
 ## What stays your responsibility
 
