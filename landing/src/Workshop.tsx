@@ -30,11 +30,11 @@ export function Workshop({ hat, onHat }: { hat: string; onHat: (hat: string) => 
           Each one is a Base UI primitive with the pixel look on top. Open any of them for its docs and examples.
         </SectionHeading>
         <ul className="component-grid">
-          {components.map((name) => (
+          {components.map(({ name, page, kind }) => (
             <li key={name}>
-              <a href={links.component(name)}>
+              <a href={links.component(page)}>
                 <span>{name}</span>
-                <small>{kindOf(name)}</small>
+                <small>{kind}</small>
               </a>
             </li>
           ))}
@@ -44,13 +44,6 @@ export function Workshop({ hat, onHat }: { hat: string; onHat: (hat: string) => 
   );
 }
 
-const kinds: Record<string, string[]> = {
-  Action: ['Button', 'Copy button', 'Toggle', 'Toggle group', 'Toolbar'],
-  Input: ['Autocomplete', 'Checkbox', 'Checkbox group', 'Combobox', 'Fieldset', 'Number field', 'OTP field', 'Radio group', 'Range slider', 'Select', 'Slider', 'Switch'],
-  Menu: ['Context menu', 'Menubar', 'Navigation menu'],
-  Overlay: ['Alert dialog', 'Drawer', 'Modal', 'Popover', 'Preview card', 'Toast', 'Tooltip'],
-};
-const kindOf = (name: string) => Object.keys(kinds).find((kind) => kinds[kind].includes(name)) ?? 'Display';
 
 function Toy({ name, text, wide, className = '', children }: { name: string; text: string; wide?: boolean; className?: string; children: ReactNode }) {
   return (

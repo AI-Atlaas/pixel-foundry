@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Drawer } from '@base-ui/react/drawer';
 import { Icon } from '@ai-atlaas/pixel-foundry';
 import { Logo } from './Logo';
-import { links } from './release';
+import { links, minorVersion } from './release';
 
 const sections = [
   { href: '#workshop', label: 'Workshop' },
@@ -18,7 +18,7 @@ export function Header() {
       <a className="skip-link" href="#main">Skip to content</a>
       <div className="announce">
         <span className="announce-chip">New</span>
-        <a href={links.changelog}><span>0.5 adds Card, Copy button and Code block</span><Icon name="arrow" size={12} /></a>
+        <a href={links.changelog}><span>Pixel Foundry {minorVersion} is out. See what's new</span><Icon name="arrow" size={12} /></a>
       </div>
       <header className="header">
         <div className="container header-row">
