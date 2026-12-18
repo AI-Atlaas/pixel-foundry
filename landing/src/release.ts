@@ -1,6 +1,6 @@
 // Facts about the release on npm, not about this repo's exports.
 // Update them with each release.
-export const version = '0.5.0';
+export const version = '0.5.1';
 
 export const components = [
   'Alert dialog', 'Autocomplete', 'Avatar', 'Button', 'Card', 'Checkbox', 'Checkbox group', 'Code block', 'Collapsible', 'Combobox',

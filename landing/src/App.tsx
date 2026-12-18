@@ -23,10 +23,12 @@ export function App() {
       <Header />
       <main id="main">
         <Stage theme={theme} hat={hat} onWorld={(preset) => changeTheme({ ...theme, preset })} />
-        <Workshop hat={hat} onHat={setHat} />
-        <Worlds theme={theme} hat={hat} onChange={changeTheme} />
-        <Install theme={theme} />
-        <Faq />
+        <div className="frame">
+          <Workshop hat={hat} onHat={setHat} />
+          <Worlds theme={theme} hat={hat} onChange={changeTheme} />
+          <Install theme={theme} />
+          <Faq />
+        </div>
       </main>
       <Footer />
     </>

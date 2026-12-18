@@ -1,17 +1,17 @@
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { Tabs } from '@base-ui/react/tabs';
 import { PixelButton, PixelCard, PixelCodeBlock, PixelSlider, PixelSwitch, presets } from '@ai-atlaas/pixel-foundry';
 import { Crucible } from './Crucible';
 import { installCommand, links } from './release';
+import { Section, SectionHeading } from './Section';
 import { loadOtherFonts, startTheme, tokensFor, type Theme } from './theme';
 
 export function Worlds({ theme, hat, onChange }: { theme: Theme; hat: string; onChange: (theme: Theme) => void }) {
   return (
-    <section className="container section" id="worlds">
-      <div className="section-heading">
-        <h2>Pick a world to live in</h2>
-        <p>Five palettes, light and dark. Choose one and the whole page moves in, including the game.</p>
-      </div>
+    <Section id="worlds">
+      <SectionHeading tag="Palettes" title="Pick a world to live in">
+        Five palettes, light and dark. Choose one and the whole page moves in, including the game.
+      </SectionHeading>
       <div className="worlds" role="group" aria-label="Palette" onPointerEnter={loadOtherFonts} onFocus={loadOtherFonts}>
         {presets.map((preset) => {
           const active = preset.id === theme.preset;
@@ -38,7 +38,7 @@ export function Worlds({ theme, hat, onChange }: { theme: Theme; hat: string; on
         <PixelSlider label="Shadow" min={0} max={8} value={theme.shadow} onChange={(shadow) => onChange({ ...theme, shadow })} />
         <PixelButton variant="ghost" onClick={() => onChange(startTheme)}>Reset</PixelButton>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -60,11 +60,10 @@ export function App() {
 }`;
 
   return (
-    <section className="container section install" id="install">
-      <div className="section-heading">
-        <h2>Take it home</h2>
-        <p>One command, then one button. The code below already has the world you picked.</p>
-      </div>
+    <Section id="install" className="install">
+      <SectionHeading tag="Install" title="Take it home">
+        One command, then one button. The code below already has the world you picked.
+      </SectionHeading>
       <Tabs.Root defaultValue="npm" className="install-tabs">
         <Tabs.List className="px-tab-list" aria-label="Package manager">
           {Object.keys(commands).map((name) => <Tabs.Tab key={name} className="px-tab" value={name}>{name}</Tabs.Tab>)}
@@ -83,6 +82,6 @@ export function App() {
         {theme.dark && !changed && <>For dark mode, add <code>class="dark"</code> to your <code>&lt;html&gt;</code> tag. </>}
         Works with React 18 and 19. <a href={links.quickStart}>Read the quick start</a>
       </p>
-    </section>
+    </Section>
   );
 }

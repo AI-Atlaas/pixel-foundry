@@ -1,6 +1,7 @@
 import { Accordion } from '@base-ui/react/accordion';
 import { Icon } from '@ai-atlaas/pixel-foundry';
-import { version } from './release';
+import { links, version } from './release';
+import { Section, SectionHeading } from './Section';
 
 const questions = [
   ['Is it only for games?', "No. It's a set of ordinary interface components with a pixel look. The quieter palettes, such as Ocean and Parchment, suit tools and writing apps."],
@@ -13,8 +14,10 @@ const questions = [
 
 export function Faq() {
   return (
-    <section className="container section faq">
-      <div className="section-heading"><h2>Questions before you install</h2></div>
+    <Section id="faq" className="faq">
+      <SectionHeading tag="FAQ" title="Questions before you install">
+        Something else? <a href={`${links.github}/issues`}>Ask on GitHub</a>.
+      </SectionHeading>
       <Accordion.Root defaultValue={[questions[0][0]]} hiddenUntilFound>
         {questions.map(([question, answer]) => (
           <Accordion.Item key={question} value={question}>
@@ -25,6 +28,6 @@ export function Faq() {
           </Accordion.Item>
         ))}
       </Accordion.Root>
-    </section>
+    </Section>
   );
 }

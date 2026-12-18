@@ -1,25 +1,39 @@
-import { Crucible } from './Crucible';
+import { PixelButton } from '@ai-atlaas/pixel-foundry';
+import { AsciiWordmark } from './AsciiWordmark';
 import { links, version } from './release';
+
+const columns = [
+  { title: 'Product', items: [['Components', links.components], ['Palettes', '#worlds'], ['Install', '#install']] },
+  { title: 'Docs', items: [['Quick start', links.quickStart], ['Documentation', links.docs], ['Changelog', links.changelog]] },
+  { title: 'Project', items: [['GitHub', links.github], ['npm', links.npm], ['License and credits', links.license]] },
+];
 
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer-row">
-        <div className="footer-note">
-          <Crucible size={3} eyes="shut" />
-          <div>
-          <p>Pixel Foundry {version}. Free under the MIT license.</p>
-          <p className="muted">Built with Pixel Foundry. The crucible is asleep.</p>
+      <div className="container">
+        <div className="footer-top">
+          <div className="footer-brand">
+            <p>Pixel-art components for React, built on Base UI. Free and open source.</p>
+            <div className="row">
+              <PixelButton size="sm" nativeButton={false} render={<a href="#install" />}>Install</PixelButton>
+              <PixelButton size="sm" variant="outline" nativeButton={false} render={<a href={links.github} />}>GitHub</PixelButton>
+            </div>
+          </div>
+          <div className="footer-links">
+            {columns.map((column) => (
+              <nav key={column.title} aria-label={column.title} className="footer-column">
+                <h2>{column.title}</h2>
+                {column.items.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+              </nav>
+            ))}
           </div>
         </div>
-        <nav aria-label="Footer" className="footer-nav">
-          <a href={links.components}>Components</a>
-          <a href={links.docs}>Docs</a>
-          <a href={links.github}>GitHub</a>
-          <a href={links.npm}>npm</a>
-          <a href={links.changelog}>Changelog</a>
-          <a href={links.license}>License and credits</a>
-        </nav>
+        <p className="footer-bottom">
+          <span>Pixel Foundry {version}</span>
+          <span>Free under the MIT license</span>
+        </p>
+        <div className="footer-art"><AsciiWordmark /></div>
       </div>
     </footer>
   );
