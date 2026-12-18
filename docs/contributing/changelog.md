@@ -4,6 +4,16 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Changed**
+
+* The blocked cursor is now a pixel no-entry sign (a ring with a slash), centered on the pointer, instead of a square. Its outline sits outside the shape so the ring and slash read as solid accent.
+
+**Fixed**
+
+* Disabled checkboxes, switches, radios, tabs, sliders, inputs and accordion and menubar triggers now show the blocked cursor, on the control and on its label. Before, only buttons, toggles and menu items did.
+
 ## 0.6.0 (2026-12-18)
 
 **Breaking**
