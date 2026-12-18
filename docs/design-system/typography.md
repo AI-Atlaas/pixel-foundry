@@ -12,7 +12,7 @@ description: Fonts, sizes, weights and hierarchy.
 | `--font-body` | Body copy, labels, controls | **Geist Sans** | **Geist Sans** |
 | `--font-mono` | Code, commands, small labels and metadata | **Geist Mono** | **Geist Mono** |
 
-All five fonts are bundled with the package and load through `@font-face` in `styles.css`. IBM Plex Mono stays as a fallback for `--font-mono`. See [Fonts](../resources/fonts.md) for licenses.
+These fonts are bundled with the package and load through `@font-face` in `styles.css`. IBM Plex Mono stays as a fallback for `--font-mono`. See [Fonts](../resources/fonts.md) for licenses.
 
 Use the pixel face sparingly. Long paragraphs in a pixel font are hard to read, so keep it for the top of the hierarchy:
 

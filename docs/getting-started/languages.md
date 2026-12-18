@@ -14,17 +14,17 @@ Set the language and direction on `<html>`:
 <html lang="ar" dir="rtl">
 ```
 
-Install two fonts that have Arabic letters, a pixel font for titles and [Rubik](https://fonts.google.com/specimen/Rubik) for everything else:
+Pixel Foundry comes with Handjet, a pixel font for Arabic and Hebrew titles. For other text, install [Rubik](https://fonts.google.com/specimen/Rubik):
 
 ```bash
-npm install @fontsource-variable/handjet @fontsource-variable/rubik
+npm install @fontsource-variable/rubik
 ```
 
-Add them after the Geist fonts, which still draw the Latin letters and numbers:
+Add both after the Geist fonts, which still draw the Latin letters and numbers:
 
 ```css
 :root:lang(ar) {
-  --font-pixel: "Geist Pixel", "Handjet Variable", monospace;
+  --font-pixel: "Geist Pixel", "Handjet", monospace;
   --font-body: "Geist Sans", "Rubik Variable", system-ui, sans-serif;
 }
 ```
@@ -32,7 +32,6 @@ Add them after the Geist fonts, which still draw the Latin letters and numbers:
 Then wrap the app in Base UI's `DirectionProvider`:
 
 ```tsx
-import '@fontsource-variable/handjet';
 import '@fontsource-variable/rubik';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { PixelButton, PixelSwitch, Icon } from '@ai-atlaas/pixel-foundry';
@@ -59,14 +58,16 @@ Mirrored switches, meters and icons use the CSS `:dir()` selector, which needs C
 
 ## Pixel fonts for titles
 
-The bundled fonts only cover Latin letters. These open fonts (SIL Open Font License) go well with Geist Pixel:
+These open fonts (SIL Open Font License) go well with Geist Pixel:
 
 | Language | Package | Font name | Sharp sizes |
 | --- | --- | --- | --- |
-| Arabic, Persian, Hebrew | `@fontsource-variable/handjet` | `Handjet Variable` | Any. Weight 500 is closest to Geist Pixel |
+| Arabic, Persian, Urdu, Hebrew | Included | `Handjet` | Any. Weight 500 is closest to Geist Pixel |
 | Japanese | `@fontsource/dotgothic16` | `DotGothic16` | 32, 48 and 64px |
 | Chinese, Simplified | `@fontsource/fusion-pixel-12px-proportional-sc` | `Fusion Pixel 12px Proportional SC` | 24 and 48px |
 | Chinese, Traditional | `@fontsource/fusion-pixel-12px-proportional-tc` | `Fusion Pixel 12px Proportional TC` | 24 and 48px |
+
+Use the included Handjet rather than the one from Google Fonts or npm. Safari doesn't join the Arabic letters in those, and the included copy fixes that.
 
 The Chinese fonts are about 600 KB each, and the browser downloads the whole file when a title uses one.
 

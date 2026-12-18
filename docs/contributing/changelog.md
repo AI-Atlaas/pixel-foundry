@@ -8,6 +8,7 @@ description: Release history.
 
 **Added**
 
+* Handjet, a pixel font for Arabic, Persian, Urdu and Hebrew titles, bundled under the SIL Open Font License. Our copy joins Arabic letters in Safari, which the original doesn't.
 * A [Languages](../getting-started/languages.md) guide: right-to-left pages, pixel fonts for Arabic, Persian, Japanese and Chinese titles, and the built-in text that is still in English.
 
 **Changed**

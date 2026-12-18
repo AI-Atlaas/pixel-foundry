@@ -5,7 +5,8 @@ import { Icon, PixelButton, PixelCard, PixelCheckbox, PixelCodeBlock, PixelSlide
 import { links } from './release';
 import { Section, SectionHeading } from './Section';
 
-type Font = { family: string; from: string; load: () => Promise<unknown> };
+/** `from` and `load` are for fonts that don't come with the package. */
+type Font = { family: string; from?: string; load?: () => Promise<unknown> };
 type Language = {
   tag: string; name: string; rtl?: boolean;
   /** Fonts for titles and for other text, after the Geist fonts. They load when the language is shown. */
@@ -13,7 +14,7 @@ type Language = {
   title: string; text: string; sound: string; volume: string; save: string; start: string; cancel: string;
 };
 
-const handjet: Font = { family: 'Handjet Variable', from: '@fontsource-variable/handjet', load: () => import('@fontsource-variable/handjet/index.css') };
+const handjet: Font = { family: 'Handjet' };
 const rubik: Font = { family: 'Rubik Variable', from: '@fontsource-variable/rubik', load: () => import('@fontsource-variable/rubik/index.css') };
 
 const languages: Language[] = [
@@ -53,8 +54,8 @@ function cssFor(language: Language) {
 function codeFor({ rtl, pixel, body, sound }: Language) {
   const label = `<PixelSwitch label="${sound}" defaultChecked />`;
   return [
-    pixel && `import '${pixel.from}';`,
-    body && `import '${body.from}';`,
+    pixel?.from && `import '${pixel.from}';`,
+    body?.from && `import '${body.from}';`,
     rtl && "import { DirectionProvider } from '@base-ui/react/direction-provider';",
     "import { PixelSwitch } from '@ai-atlaas/pixel-foundry';",
     '',
@@ -72,8 +73,8 @@ export function Languages() {
   // Each language's fonts load when its example is shown, so the page doesn't start with all of them.
   useEffect(() => {
     const language = languages.find(({ tag }) => tag === active);
-    void language?.pixel?.load();
-    void language?.body?.load();
+    void language?.pixel?.load?.();
+    void language?.body?.load?.();
   }, [active]);
 
   return (

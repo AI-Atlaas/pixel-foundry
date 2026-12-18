@@ -63,6 +63,19 @@ Every palette reads in **Geist Sans** and shows code in **Geist Mono**. For head
 | Source | [github.com/vercel/geist-font](https://github.com/vercel/geist-font), via the [`geist`](https://www.npmjs.com/package/geist) npm package |
 | License | SIL Open Font License 1.1 (`fonts/GeistSans-OFL.txt`) |
 
+## Handjet
+
+| | |
+| --- | --- |
+| Role | Arabic and Hebrew titles. Off until you [add it to `--font-pixel`](../getting-started/languages.md#example-arabic) |
+| Files | `fonts/handjet-arabic.woff2` (~9 KB) and `fonts/handjet-hebrew.woff2` (~4 KB) |
+| Weights | 100–900 (variable) |
+| Author | The Handjet Project Authors (Rosetta) |
+| Source | [github.com/rosettatype/Handjet](https://github.com/rosettatype/Handjet), via the [`@fontsource-variable/handjet`](https://www.npmjs.com/package/@fontsource-variable/handjet) npm package |
+| License | SIL Open Font License 1.1 (`fonts/Handjet-OFL.txt`) |
+
+The Arabic file is modified. The original doesn't list its letter-joining rules under the Arabic script, so Safari draws every letter apart. Our copy adds that entry and changes nothing else.
+
 ## What the license allows
 
 The SIL Open Font License lets you use, embed and redistribute these fonts in your apps and websites, including commercial ones. You must keep the license text with the font files, and you can't sell the fonts on their own. If you modify a font, you can't publish it under a Reserved Font Name ("Plex").
@@ -71,4 +84,4 @@ Pixel Foundry ships the license files next to the fonts. If you copy the fonts e
 
 ## Other scripts and languages
 
-The bundled files are **Latin subsets**. [Languages](../getting-started/languages.md#pixel-fonts-for-titles) lists open pixel fonts for Arabic, Japanese, Chinese and others, and shows how to add one.
+Apart from Handjet, the bundled files are **Latin subsets**. [Languages](../getting-started/languages.md#pixel-fonts-for-titles) lists open pixel fonts for Arabic, Japanese, Chinese and others, and shows how to add one.
