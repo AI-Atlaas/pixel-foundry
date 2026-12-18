@@ -36,7 +36,8 @@ Add `class="dark"` to `<html>` for dark mode.
 - **Adjustable geometry:** border width, shadow depth and control density are system-wide tokens.
 - **Runtime theming** with `applyTheme()`, or static CSS files with no JavaScript.
 - **shadcn-compatible tokens** (`--background`, `--primary`, …), so shadcn components pick up the palette too.
-- **Self-hosted open fonts** (Geist Sans, Geist Mono, Geist Pixel, Pixelify Sans and IBM Plex Mono) and **Pixelarticons** icons.
+- **Self-hosted open fonts** (Geist Sans, Geist Mono, Geist Pixel, Pixelify Sans, IBM Plex Mono and Handjet) and **Pixelarticons** icons.
+- **Many languages:** right-to-left layout, and open pixel fonts for Arabic, Persian, Japanese and Chinese titles. See [Languages](docs/getting-started/languages.md).
 - **Typed:** every component prop, icon name and theme setting has a TypeScript type.
 
 ![The five palettes, each shown as a light card with a dark card layered on top](docs/.gitbook/assets/palettes.png)
@@ -47,7 +48,7 @@ The full docs live in [`docs/`](docs/README.md) (GitBook format):
 
 | | |
 | --- | --- |
-| **Getting started** | [Quick start](docs/getting-started/quick-start.md) · [Installation](docs/getting-started/installation.md) · [Theming](docs/getting-started/theming.md) |
+| **Getting started** | [Quick start](docs/getting-started/quick-start.md) · [Installation](docs/getting-started/installation.md) · [Theming](docs/getting-started/theming.md) · [Languages](docs/getting-started/languages.md) |
 | **Components** | [Overview](docs/components/README.md) · [Button](docs/components/button.md) · [Select](docs/components/select.md) · [Modal](docs/components/modal.md) · [Icons](docs/components/icons.md) · [Raw Base UI](docs/components/styling-base-ui.md) · and every other component on its own page |
 | **Design system** | [Principles](docs/design-system/README.md) · [Tokens](docs/design-system/tokens.md) · [Palettes](docs/design-system/palettes.md) · [Typography](docs/design-system/typography.md) · [Cursors & effects](docs/design-system/cursors-and-effects.md) · [Accessibility](docs/design-system/accessibility.md) |
 | **Resources** | [Fonts](docs/resources/fonts.md) · [Icon pack](docs/resources/icon-pack.md) · [Research & sources](docs/resources/research-and-sources.md) · [License](docs/resources/license.md) |
@@ -77,4 +78,4 @@ See [Development](docs/contributing/development.md) for adding components, editi
 
 ## License
 
-[MIT](LICENSE). Icons from [Pixelarticons](https://pixelarticons.com) (MIT). Fonts: Geist Sans, Geist Mono, Geist Pixel, Pixelify Sans and IBM Plex Mono (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
+[MIT](LICENSE). Icons from [Pixelarticons](https://pixelarticons.com) (MIT). Fonts: Geist Sans, Geist Mono, Geist Pixel, Pixelify Sans, IBM Plex Mono and Handjet (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).

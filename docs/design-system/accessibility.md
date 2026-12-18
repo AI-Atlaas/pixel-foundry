@@ -19,6 +19,7 @@ description: What Pixel Foundry handles, and what stays your responsibility.
 * **Alternatives for hard-to-reach gestures.** `PixelContextMenu` also renders a menu button, because right-click isn't available to everyone. `PixelAlertDialog` focuses **Cancel** first.
 * **Reduced motion.** Button transitions and click sparks turn off when the user prefers reduced motion.
 * **Touch.** Pixel cursors and click sparks are skipped on touch devices.
+* **Right-to-left pages.** Layout, arrow keys and swipes are mirrored for languages such as Arabic and Hebrew. See [Languages](../getting-started/languages.md#right-to-left-pages).
 
 ## What stays your responsibility
 

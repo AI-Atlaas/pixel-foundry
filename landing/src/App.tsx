@@ -3,6 +3,7 @@ import { applyTheme } from '@ai-atlaas/pixel-foundry';
 import { Faq } from './Faq';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { Languages } from './Languages';
 import { Stage } from './Stage';
 import { startTheme, type Theme } from './theme';
 import { Workshop } from './Workshop';
@@ -26,6 +27,7 @@ export function App() {
         <div className="frame">
           <Workshop hat={hat} onHat={setHat} />
           <Worlds theme={theme} hat={hat} onChange={changeTheme} />
+          <Languages />
           <Install theme={theme} />
           <Faq />
         </div>

@@ -6,6 +6,9 @@
 @font-face{font-family:'Geist Pixel';src:url('./fonts/geist-pixel-latin.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url('./fonts/geist-mono-latin.woff2') format('woff2');font-weight:400 600;font-display:swap}
 @font-face{font-family:'Geist Sans';src:url('./fonts/geist-sans-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+/* Pixel letters for Arabic and Hebrew titles. Add 'Handjet' to --font-pixel to use them. */
+@font-face{font-family:'Handjet';src:url('./fonts/handjet-arabic.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Handjet';src:url('./fonts/handjet-hebrew.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 
 /* Scales. Every size, gap, weight and timing below comes from these. :where() keeps them easy to override. */
 :where(:root){
@@ -59,6 +62,7 @@
 .px-switch[data-checked]{background:var(--primary)}
 .px-switch-thumb{width:12px;height:12px;background:var(--foreground);transition:transform var(--motion-fast)}
 .px-switch-thumb[data-checked]{transform:translateX(16px);background:var(--primary-foreground)}
+.px-switch-thumb[data-checked]:dir(rtl){transform:translateX(-16px)}
 .check-label{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-base);cursor:pointer;min-height:var(--control-sm)}
 .px-checkbox{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:var(--pixel) solid var(--input);background:var(--card);flex-shrink:0;cursor:pointer}
 .px-checkbox[data-checked]{background:var(--primary);color:var(--primary-foreground);border-color:var(--foreground)}
@@ -78,7 +82,7 @@
 .px-tab-list{display:flex;border-bottom:var(--pixel) solid var(--line,var(--foreground));gap:var(--space-1)}
 .px-tab{padding:10px var(--space-3);background:transparent;border:var(--pixel) solid transparent;border-bottom:0;color:var(--muted-foreground);font-size:var(--text-label);cursor:pointer}
 .px-tab[data-active]{color:var(--foreground);border-color:var(--line,var(--foreground));background:var(--secondary);position:relative}
-.px-tab[data-active]:after{content:'';height:var(--pixel);background:var(--secondary);position:absolute;left:0;right:0;bottom:calc(-1 * var(--pixel))}
+.px-tab[data-active]:after{content:'';height:var(--pixel);background:var(--secondary);position:absolute;inset-inline:0;bottom:calc(-1 * var(--pixel))}
 
 /* Floating layers keep the hard shadow: they really do sit above the page. */
 .px-positioner{z-index:80;outline:none}
@@ -97,9 +101,10 @@
 .px-badge.warning{color:var(--warning);border-color:var(--warning);background:transparent}
 .px-progress-track{box-sizing:border-box;height:calc(14px + 2 * var(--pixel));border:var(--pixel) solid var(--foreground);background:var(--secondary);padding:2px;overflow:hidden}
 .px-progress-indicator{box-sizing:border-box;height:100%;max-height:100%;background:repeating-linear-gradient(to right,var(--primary) 0,var(--primary) 7px,transparent 7px,transparent 10px)}
-.px-accordion-trigger{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);width:100%;min-height:56px;background:none;color:var(--foreground);font-family:var(--font-body);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--leading-snug);padding:var(--space-3) 0;border:0;text-align:left;cursor:pointer;border-top:1px solid var(--line,var(--muted))}
+.px-progress-indicator:dir(rtl){background:repeating-linear-gradient(to left,var(--primary) 0,var(--primary) 7px,transparent 7px,transparent 10px)}
+.px-accordion-trigger{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);width:100%;min-height:56px;background:none;color:var(--foreground);font-family:var(--font-body);font-size:var(--text-base);font-weight:var(--weight-medium);line-height:var(--leading-snug);padding:var(--space-3) 0;border:0;text-align:start;cursor:pointer;border-top:1px solid var(--line,var(--muted))}
 .px-accordion-trigger[data-panel-open] svg{transform:rotate(45deg)}
-.px-accordion-panel{font-size:var(--text-base);font-weight:var(--weight-light);line-height:var(--leading-body);color:var(--muted-foreground);padding:0 var(--space-2) var(--space-4) 0}
+.px-accordion-panel{font-size:var(--text-base);font-weight:var(--weight-light);line-height:var(--leading-body);color:var(--muted-foreground);padding-block:0 var(--space-4);padding-inline:0 var(--space-2)}
 @media(prefers-reduced-motion:reduce){.px-button,.px-switch-thumb{transition:none}}
 
 /* Supporting layout used by the downloadable wrappers. */
@@ -151,8 +156,10 @@
 .px-component-result:empty { margin: 0; }
 
 .px-combobox-group {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
+  height: var(--control-height);
   min-width: 0;
   border: var(--pixel) solid var(--input);
   background: var(--card);
@@ -163,13 +170,17 @@
 }
 .px-combobox-group .px-input {
   flex: 1;
+  height: 100%;
   min-width: 0;
+  min-height: 0;
+  padding-block: 0;
   border: 0;
   outline: none;
 }
 .px-combobox-actions {
   display: flex;
-  padding-inline-end: 4px;
+  align-self: stretch;
+  padding-inline-end: var(--space-2);
 }
 .px-icon-control {
   display: inline-grid;
@@ -270,6 +281,7 @@
   pointer-events: auto;
   transform: translateX(var(--drawer-swipe-movement-x, 0px));
 }
+.px-drawer:dir(rtl) { box-shadow: var(--pixel-shadow) 0 0 var(--shadow-color); }
 .px-drawer .px-quest-list { margin-top: 20px; }
 
 .px-toast-viewport {
@@ -328,7 +340,7 @@
   outline: 2px dashed var(--ring);
   outline-offset: -4px;
 }
-.px-scroll-content { padding: var(--space-2) var(--space-6) var(--space-2) var(--space-3); }
+.px-scroll-content { padding-block: var(--space-2); padding-inline: var(--space-3) var(--space-6); }
 .px-scrollbar {
   width: 10px;
   margin: 4px;
@@ -555,6 +567,8 @@
 }
 .px-otp {
   display: grid;
+  width: fit-content;
+  max-width: 100%;
   gap: clamp(4px, 1vw, 8px);
 }
 .px-otp .px-otp-slot {
@@ -618,6 +632,9 @@
 }
 .px-code-command code,
 .px-code-block code { font-family: var(--font-mono, var(--font-body)); }
+/* Code reads left to right on every page. */
+.px-code-command code,
+.px-code-block pre { direction: ltr; text-align: left; }
 .px-code-command {
   display: flex;
   flex-wrap: wrap;
@@ -640,7 +657,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4) var(--space-3);
   border-bottom: 1px solid var(--line, var(--input));
   color: var(--muted-foreground);
   font: var(--text-label) / 1.5 var(--font-mono, var(--font-body));
@@ -685,5 +703,12 @@
 .px-checkbox > span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
 .px-checkbox svg { display: block; flex: none; }
 
-/* Keep dropdown arrows and checks centred, without adding to the row's height. */
-.px-select svg, .px-menu-item svg { display: block; flex: none; }
+/* The combobox's buttons fill its height, so its arrow lines up with the select's. */
+.px-combobox-actions .px-icon-control { min-height: 0; padding-block: 0; }
+
+/* Keep dropdown arrows and checks centred. The negative margin stops a 24px icon from making the row taller
+   than its text, which is 21px high on phones. */
+.px-select svg, .px-menu-item svg { display: block; flex: none; margin-block: -4px; }
+
+/* Icons that point along the line of text turn around on right-to-left pages. The rest keep their shape. */
+:is([data-icon=arrow], [data-icon=external], [data-icon=book]):dir(rtl) { transform: scaleX(-1); }

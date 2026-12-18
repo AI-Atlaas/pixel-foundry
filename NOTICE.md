@@ -29,4 +29,4 @@ SOFTWARE.
 ```
 
 ## Fonts
-`dist/fonts/` bundles **Pixelify Sans**, **IBM Plex Mono**, **Geist Pixel**, **Geist Mono** and **Geist Sans**, all under the SIL Open Font License 1.1. Geist Pixel, Geist Mono and Geist Sans are by The Geist Project Authors and Vercel (https://github.com/vercel/geist-font). The full texts are shipped next to the fonts: `Pixelify-OFL.txt`, `Plex-OFL.txt`, `GeistPixel-OFL.txt`, `GeistMono-OFL.txt`, `GeistSans-OFL.txt`, `licenses.txt`.
+`dist/fonts/` bundles **Pixelify Sans**, **IBM Plex Mono**, **Geist Pixel**, **Geist Mono**, **Geist Sans** and **Handjet**, all under the SIL Open Font License 1.1. Geist Pixel, Geist Mono and Geist Sans are by The Geist Project Authors and Vercel (https://github.com/vercel/geist-font). Handjet is by The Handjet Project Authors (https://github.com/rosettatype/Handjet), and its Arabic file is modified so letters join in Safari. The full texts are shipped next to the fonts: `Pixelify-OFL.txt`, `Plex-OFL.txt`, `GeistPixel-OFL.txt`, `GeistMono-OFL.txt`, `GeistSans-OFL.txt`, `Handjet-OFL.txt`, `licenses.txt`.
