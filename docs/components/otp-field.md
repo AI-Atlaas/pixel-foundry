@@ -6,7 +6,7 @@ description: A one-time-code input with one box per digit.
 
 {% @pixel-foundry/demo demo="otp-field" %}
 
-A one-time-code input with one box per digit. Pasting a whole code fills every box.
+A one-time-code input with one box per digit. Pasting a whole code fills every box. The boxes run left to right on every page, because codes do.
 
 ## Import
 

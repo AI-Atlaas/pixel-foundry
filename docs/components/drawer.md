@@ -1,12 +1,12 @@
 ---
-description: A side panel that slides in from the right.
+description: A side panel at the end of the page.
 ---
 
 # Drawer
 
 {% @pixel-foundry/demo demo="drawer" %}
 
-A side panel that slides in from the right and can be swiped closed on touch devices. It renders its own trigger button.
+A side panel that opens on the right and can be swiped closed on touch devices. On [right-to-left pages](../design-system/accessibility.md#right-to-left-pages) it opens on the left. It renders its own trigger button.
 
 ## Import
 

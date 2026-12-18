@@ -6,6 +6,7 @@ import { Avatar } from '@base-ui/react/avatar';
 import { CheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Combobox } from '@base-ui/react/combobox';
+import { DirectionProvider, useDirection } from '@base-ui/react/direction-provider';
 import { Drawer } from '@base-ui/react/drawer';
 import { NavigationMenu } from '@base-ui/react/navigation-menu';
 import { Popover } from '@base-ui/react/popover';
@@ -141,10 +142,13 @@ export function PixelDrawer({
   description: string;
   children: ReactNode;
 }) {
+  // The drawer opens from the end of the line, so it closes toward that side.
+  const swipeDirection = useDirection() === 'rtl' ? 'left' : 'right';
+
   return (
-    <Drawer.Root swipeDirection="right">
+    <Drawer.Root swipeDirection={swipeDirection}>
       <Drawer.Trigger className="px-button outline">
-        {trigger} <Icon name="arrow" size={12} />
+        {trigger} <Icon name="arrow" />
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop className="px-backdrop" />
@@ -339,7 +343,7 @@ export function PixelPreviewCard({
   return (
     <PreviewCard.Root>
       <PreviewCard.Trigger href={href} className="px-preview-link">
-        {label} <Icon name="external" size={12} />
+        {label} <Icon name="external" />
       </PreviewCard.Trigger>
       <PreviewCard.Portal>
         <PreviewCard.Positioner className="px-positioner" sideOffset={8} align="start">
@@ -579,25 +583,29 @@ export function PixelOTPField({ label, length = 6 }: { label: string; length?: n
   return (
     <div>
       <label className="field-label" htmlFor={id}>{label}</label>
-      <OTPField.Root
-        id={id}
-        length={length}
-        value={code}
-        onValueChange={setCode}
-        autoComplete="off"
-        inputMode="numeric"
-        aria-describedby={hintId}
-        className="px-otp"
-        style={{ gridTemplateColumns: 'repeat(' + length + ', minmax(0, 42px))' }}
-      >
-        {Array.from({ length }, (_, index) => (
-          <OTPField.Input
-            key={index}
-            className="px-input px-otp-slot"
-            aria-label={index === 0 ? undefined : 'Digit ' + (index + 1) + ' of ' + length}
-          />
-        ))}
-      </OTPField.Root>
+      {/* Codes read left to right in every language, and so do the arrow keys between the boxes. */}
+      <DirectionProvider direction="ltr">
+        <OTPField.Root
+          dir="ltr"
+          id={id}
+          length={length}
+          value={code}
+          onValueChange={setCode}
+          autoComplete="off"
+          inputMode="numeric"
+          aria-describedby={hintId}
+          className="px-otp"
+          style={{ gridTemplateColumns: 'repeat(' + length + ', minmax(0, 42px))' }}
+        >
+          {Array.from({ length }, (_, index) => (
+            <OTPField.Input
+              key={index}
+              className="px-input px-otp-slot"
+              aria-label={index === 0 ? undefined : 'Digit ' + (index + 1) + ' of ' + length}
+            />
+          ))}
+        </OTPField.Root>
+      </DirectionProvider>
       <p id={hintId} className="px-component-note">Enter or paste the {length}-digit code.</p>
       <p className="px-component-result" role="status">
         {code.length === length ? 'Code complete.' : ''}

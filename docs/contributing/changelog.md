@@ -4,6 +4,22 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Added**
+
+* A guide to [right-to-left pages](../design-system/accessibility.md#right-to-left-pages).
+
+**Changed**
+
+* The arrow on the drawer's button and the icon on the preview card's link are 24px instead of 12px, like the other icons.
+* The combobox is the same height as the select, and its arrow lines up with the select's.
+
+**Fixed**
+
+* Right-to-left pages: the switch's thumb stays inside its track, code blocks and one-time codes read left to right, the drawer closes toward its own side, meter and progress stripes start from the right, and accordion rows and scroll areas are mirrored. The `arrow`, `external` and `book` icons turn around.
+* On phones, the select is no longer 3px taller than the other fields.
+
 ## 0.6.1 (2026-12-18)
 
 **Changed**
