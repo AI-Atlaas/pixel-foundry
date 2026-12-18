@@ -1,13 +1,11 @@
-// Facts about the release on npm, not about this repo's exports.
-// Update them with each release.
-export const version = '0.5.1';
+// Facts about the release. The version and the components are read from the repo when the page
+// builds (see releaseFacts in vite.config.ts), so a release updates the page with no edits here.
+declare const __RELEASE__: { version: string; components: { name: string; page: string; kind: string }[] };
 
-export const components = [
-  'Alert dialog', 'Autocomplete', 'Avatar', 'Button', 'Card', 'Checkbox', 'Checkbox group', 'Code block', 'Collapsible', 'Combobox',
-  'Context menu', 'Copy button', 'Drawer', 'Fieldset', 'Menubar', 'Meter', 'Modal', 'Navigation menu', 'Number field', 'OTP field',
-  'Popover', 'Preview card', 'Radio group', 'Range slider', 'Scroll area', 'Select', 'Separator', 'Slider', 'Switch',
-  'Toast', 'Toggle', 'Toggle group', 'Toolbar', 'Tooltip',
-];
+export const { version } = __RELEASE__;
+/** The version without its patch number, for example 0.6. */
+export const minorVersion = version.split('.').slice(0, 2).join('.');
+export const components = [...__RELEASE__.components].sort((a, b) => a.name.localeCompare(b.name));
 
 export const installCommand = 'npm install @ai-atlaas/pixel-foundry @base-ui/react';
 
@@ -18,7 +16,7 @@ export const links = {
   docs,
   quickStart: `${docs}/getting-started/quick-start`,
   components: `${docs}/components/components`,
-  component: (name: string) => `${docs}/components/${name.toLowerCase().replaceAll(' ', '-')}`,
+  component: (page: string) => `${docs}/components/${page}`,
   github: repo,
   npm: 'https://www.npmjs.com/package/@ai-atlaas/pixel-foundry',
   changelog: `${docs}/contributing/changelog`,

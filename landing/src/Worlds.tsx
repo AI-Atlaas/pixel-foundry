@@ -52,6 +52,7 @@ const commands = {
 export function Install({ theme }: { theme: Theme }) {
   const changed = theme.pixel !== startTheme.pixel || theme.shadow !== startTheme.shadow;
   const code = `import '@ai-atlaas/pixel-foundry/styles.css';
+import '@ai-atlaas/pixel-foundry/base.css'; // optional: the page background, font and cursors
 import '@ai-atlaas/pixel-foundry/themes/${theme.preset}.css';
 import { PixelButton${changed ? ', applyTheme' : ''} } from '@ai-atlaas/pixel-foundry';
 ${changed ? `\napplyTheme({ preset: '${theme.preset}', dark: ${theme.dark}, pixel: ${theme.pixel}, shadow: ${theme.shadow} });\n` : ''}
