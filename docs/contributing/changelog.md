@@ -4,7 +4,7 @@ description: Release history.
 
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-18)
 
 **Breaking**
 
