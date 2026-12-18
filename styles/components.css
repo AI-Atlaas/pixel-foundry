@@ -124,7 +124,9 @@
 .px-input{cursor:var(--cursor-text,text)}
 :is(.px-slider,.px-thumb){cursor:var(--cursor-grab,grab)}
 :is(.px-slider,.px-thumb):active{cursor:grabbing}
-:is(.px-button,.px-toggle,.px-menu-item,.px-icon-control):is(:disabled,[data-disabled]){cursor:var(--cursor-blocked,not-allowed)}
+:is(.px-button,.px-tab,.px-menu-item,.px-switch,.px-checkbox,.px-radio,.px-accordion-trigger,.px-toggle,.px-icon-control,.px-menubar-trigger,.px-input,.px-slider,.px-thumb):is(:disabled,[data-disabled]){cursor:var(--cursor-blocked,not-allowed)}
+/* The label around a disabled checkbox, switch or radio is blocked too, not only the box. */
+:is(.check-label,.switch-label,.radio-group label):has(:disabled,[data-disabled]){cursor:var(--cursor-blocked,not-allowed)}
 @media(pointer:coarse){:is(.px-button,.px-tab,.px-menu-item,.px-switch,.px-checkbox,.px-radio,.check-label,.switch-label,.radio-group label,.px-accordion-trigger,.px-toggle,.px-icon-control,.px-menubar-trigger,.px-input,.px-slider,.px-thumb){cursor:auto}}
 
 

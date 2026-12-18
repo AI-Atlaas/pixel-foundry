@@ -45,13 +45,15 @@ export function exportCSS(s:Settings) { return `/* Pixel Foundry · ${s.preset} 
 const CURSOR_SIZE = 24;
 
 function cursorTokens(enabled:boolean,fill:string,ink:string):Record<string,string> {
- const shapes:Record<string,string>={arrow:'M1 1h2v2h2v2h2v2h2v2h2v2H7v4H5v-4H3v2H1z',pointer:'M6 1h3v5h2V5h2v2h2v6h-2v2H6v-2H4v-2H2V8h3v2h1z',text:'M4 1h8v2H9v10h3v2H4v-2h3V3H4z',grab:'M3 4h2V2h2v2h2V2h2v2h2v2h2v6h-2v3H5v-2H3V9H1V6h2z',blocked:'M2 2h12v12H2z M4 4v8h8V4z M4 5h2v2h2v2h2v2h2'};
- // Click point of each cursor on the 16×16 grid: arrow tip, fingertip, I-beam center.
- const hotspots:Record<string,[number,number]>={arrow:[1,1],pointer:[7,1],text:[8,8],grab:[1,1],blocked:[1,1]};
+ const shapes:Record<string,string>={arrow:'M1 1h2v2h2v2h2v2h2v2h2v2H7v4H5v-4H3v2H1z',pointer:'M6 1h3v5h2V5h2v2h2v6h-2v2H6v-2H4v-2H2V8h3v2h1z',text:'M4 1h8v2H9v10h3v2H4v-2h3V3H4z',grab:'M3 4h2V2h2v2h2V2h2v2h2v2h2v6h-2v3H5v-2H3V9H1V6h2z',blocked:'M5 1H11V2H13V3H14V5H15V11H14V13H13V14H11V15H5V14H3V13H2V11H1V5H2V3H3V2H5zM12 4H10V3H6V5H7V6H8V7H9V8H10V9H11V10H13V6H12zM9 10H8V9H7V8H6V7H5V6H3V10H4V12H6V13H10V11H9z'};
+ // Click point of each cursor on the 16×16 grid: arrow tip, fingertip, I-beam center, center of the no-entry sign.
+ const hotspots:Record<string,[number,number]>={arrow:[1,1],pointer:[7,1],text:[8,8],grab:[1,1],blocked:[8,8]};
  const fallbacks:Record<string,string>={arrow:'auto',pointer:'pointer',text:'text',grab:'grab',blocked:'not-allowed'};
+ // The blocked sign draws its outline outside the shape, so the thin ring and slash stay solid accent.
+ const outlineOutside=new Set(['blocked']);
  const scale=CURSOR_SIZE/16;
  return Object.fromEntries(Object.entries(shapes).map(([name,path])=>{
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${CURSOR_SIZE}" height="${CURSOR_SIZE}" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${path}" fill="${fill}" fill-rule="evenodd" stroke="${ink}" stroke-width="1" stroke-linejoin="miter"/></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${CURSOR_SIZE}" height="${CURSOR_SIZE}" viewBox="0 0 16 16" shape-rendering="crispEdges"><path d="${path}" fill="${fill}" fill-rule="evenodd" stroke="${ink}" stroke-width="1" stroke-linejoin="miter"${outlineOutside.has(name)?' paint-order="stroke"':''}/></svg>`;
  const hotspot=hotspots[name].map((v)=>Math.round(v*scale)).join(' ');
  return [`--cursor-${name}`,enabled?`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${hotspot}, ${fallbacks[name]}`:fallbacks[name]];
  }));
