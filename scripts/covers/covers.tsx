@@ -1,4 +1,4 @@
-// The README and docs cover images, drawn with the package's own components.
+// The README and docs cover images and the landing's social image, drawn with the package's own components.
 // scripts/build-covers.mjs bundles this page and screenshots it; see that file to run it.
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -8,6 +8,8 @@ import './covers.css';
 import * as pixelFoundry from '../../src';
 import { PixelButton, PixelSwitch, PixelCheckbox, PixelSlider, PixelSelect, PixelMeter, PixelAvatar, PixelToggleGroup, Icon, tokens, defaults, presets, type Settings } from '../../src';
 import pkg from '../../package.json';
+import { Logo } from '../../landing/src/Logo';
+import { Crucible } from '../../landing/src/Crucible';
 
 // Counted from the code, so the covers stay true when components or palettes are added.
 const componentCount = Object.keys(pixelFoundry).filter((name) => /^Pixel[A-Z]/.test(name) && typeof pixelFoundry[name as keyof typeof pixelFoundry] === 'function').length;
@@ -107,7 +109,42 @@ function Palettes() {
   );
 }
 
+// The landing's share image, at the 1200x630 size that link previews use.
+function Social() {
+  const [power, setPower] = useState(68);
+  const [role, setRole] = useState('mage');
+  return (
+    <div id="shot" className="stage grid social" style={{ ...theme('night-garden', true), width: 1200, height: 630, ['--grid-line' as string]: '#1e0d30' }}>
+      <div className="social-copy">
+        <Logo withName className="social-logo" />
+        <h1 className="social-title">Pixel-art<br />components<br />for <span>React</span></h1>
+        <p className="social-sub">{componentCount} components on Base UI. {paletteWord} palettes, light and dark.</p>
+        <span className="chip"><b>$</b> npm i {pkg.name}</span>
+      </div>
+
+      <Frame preset="night-garden" dark tag="NIGHT GARDEN · DARK" style={{ left: 640, top: 64, width: 330, zIndex: 1 }}>
+        <div className="stack">
+          <PixelSwitch label="Sound effects" defaultChecked />
+          <PixelCheckbox defaultChecked>Remember my progress</PixelCheckbox>
+          <PixelSlider label="Power level" value={power} onChange={setPower} />
+          <div className="row"><PixelButton><Icon name="check" size={12} /> Save</PixelButton><PixelButton variant="outline">Reset</PixelButton></div>
+        </div>
+      </Frame>
+
+      <Frame preset="parchment" dark={false} tag="PARCHMENT · LIGHT" style={{ left: 880, top: 318, width: 270, zIndex: 2 }}>
+        <PixelSelect label="Class" value={role} onChange={setRole} options={[{ label: 'Ranger', value: 'ranger' }, { label: 'Mage', value: 'mage' }, { label: 'Knight', value: 'knight' }]} />
+        <div className="row" style={{ marginTop: 16 }}><span className="px-badge">Level 12</span><span className="px-badge success">Online</span></div>
+      </Frame>
+
+      <div className="social-crucible">
+        <Crucible hat="wizard" size={7} />
+        <div className="social-floor" />
+      </div>
+    </div>
+  );
+}
+
 const view = new URLSearchParams(location.search).get('view');
-createRoot(document.getElementById('root')!).render(view === 'palettes' ? <Palettes /> : <Hero />);
+createRoot(document.getElementById('root')!).render(view === 'palettes' ? <Palettes /> : view === 'social' ? <Social /> : <Hero />);
 // Tells the screenshot script the page is drawn and its fonts are loaded.
 document.fonts.ready.then(() => requestAnimationFrame(() => document.body.setAttribute('data-ready', '')));

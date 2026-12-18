@@ -31,3 +31,14 @@ body{cursor:default}
 .pcard .mode{font-size:11px;letter-spacing:1px;color:var(--muted-foreground);margin-bottom:14px}
 .pcard .dots{display:flex;gap:0;margin-bottom:16px;border:var(--pixel) solid var(--border)}
 .pcard .dots i{flex:1;height:26px;display:block}
+/* The landing's social image */
+.social{--px-body:#f3ece0;--px-light:#fff;--px-shade:#c9bfb4;--px-shirt:#5b4a6e;--px-stripe:#8f7fa3;--px-blush:#fb92aa;--px-boot:#3a2d47;--px-outline:#1a0b22;--px-molten:var(--primary);--px-lit:color-mix(in srgb,var(--primary) 60%,#fff);--px-deep:color-mix(in srgb,var(--primary) 55%,#000);--px-ground:#000}
+.social{--px-body-edge:color-mix(in srgb,var(--px-body) 45%,#000);--px-light-edge:color-mix(in srgb,var(--px-light) 45%,#000);--px-shade-edge:color-mix(in srgb,var(--px-shade) 45%,#000);--px-shirt-edge:color-mix(in srgb,var(--px-shirt) 45%,#000);--px-stripe-edge:color-mix(in srgb,var(--px-stripe) 45%,#000);--px-blush-edge:color-mix(in srgb,var(--px-blush) 45%,#000);--px-boot-edge:color-mix(in srgb,var(--px-boot) 45%,#000);--px-molten-edge:color-mix(in srgb,var(--px-molten) 45%,#000);--px-lit-edge:color-mix(in srgb,var(--px-lit) 45%,#000);--px-deep-edge:color-mix(in srgb,var(--px-deep) 45%,#000)}
+.social-copy{position:absolute;left:64px;top:60px;width:540px}
+.social-logo{display:block;height:36px;width:auto;color:var(--foreground)}
+.social-title{font-family:var(--font-pixel);font-weight:500;font-size:68px;line-height:1;margin:64px 0 0}
+.social-title span{color:var(--primary)}
+.social-sub{font-size:20px;line-height:1.5;color:var(--muted-foreground);margin:22px 0 28px}
+.social-crucible{position:absolute;left:676px;top:400px;display:grid;justify-items:center}
+.social-crucible .crucible{display:block}
+.social-floor{width:180px;height:4px;margin-top:-10px;background:var(--foreground);opacity:.9}
