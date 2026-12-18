@@ -55,6 +55,28 @@ Requires Node.js 20 or newer.
 └── tsup.config.ts
 ```
 
+## Branches
+
+Name a branch `<type>/<short-description>`, for example `fix/dropdown-icon-size`.
+
+| Type | Use it for |
+| --- | --- |
+| `feat/` | A new component or feature |
+| `fix/` | A bug fix |
+| `docs/` | Docs only |
+| `landing/` | The landing page |
+| `deps/` | Dependency updates |
+| `ci/` | Workflows and repository config |
+| `chore/` | Cleanup that doesn't change behaviour |
+
+- Use lowercase letters, numbers and hyphens only.
+- Keep the description to two to five words that say what changes. Leave out names and dates.
+- Open one pull request per branch, and delete the branch after it merges.
+- `release-<version>` is reserved for the Prepare release workflow (see [Publishing](#publishing)). Don't create one by hand.
+- Never work on `main` directly. Every change reaches it through a pull request.
+
+Branch names are public, so keep private project names and personal details out of them.
+
 ## Landing page
 
 `landing/` is a separate Vite app that uses the package from the repo root. It isn't part of the npm package.
