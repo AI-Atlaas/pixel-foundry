@@ -33,7 +33,7 @@ if (process.env.SITE_URL) {
     `<meta property="og:image" content="${image}">`,
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
-    '<meta property="og:image:alt" content="The title screen of the Pixel Foundry game: a small crucible on a factory floor, under the words Play the components">',
+    '<meta property="og:image:alt" content="The Pixel Foundry logo and the words Pixel-art components for React, beside a settings panel and a class picker made with its components, and its crucible character in a wizard hat">',
     '<meta name="twitter:card" content="summary_large_image">',
   );
 }

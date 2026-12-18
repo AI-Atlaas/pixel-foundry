@@ -2,7 +2,7 @@
 //
 //   npm run covers
 //
-// Writes docs/.gitbook/assets/hero.png and palettes.png at 2x. Needs Chrome, Chromium or Edge; set
+// Writes docs/.gitbook/assets/hero.png and palettes.png at 2x, and landing/public/social.png at 1x. Needs Chrome, Chromium or Edge; set
 // CHROME_PATH if it isn't found. Run `npm run build` first (`npm run covers` does), since the page
 // uses dist/styles.css and its fonts.
 import { build } from 'esbuild';
@@ -15,8 +15,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const assets = join(root, 'docs/.gitbook/assets');
 const covers = [
-  { view: 'hero', width: 1600, height: 900 },
-  { view: 'palettes', width: 1600, height: 690 },
+  { view: 'hero', width: 1600, height: 900, out: join(assets, 'hero.png') },
+  { view: 'palettes', width: 1600, height: 690, out: join(assets, 'palettes.png') },
+  // The landing's share image, at 1x: its size is in the page's og:image tags (landing/scripts/build.mjs).
+  { view: 'social', width: 1200, height: 630, scale: 1, out: join(root, 'landing/public/social.png') },
 ];
 
 const work = mkdtempSync(join(tmpdir(), 'pixel-foundry-covers-'));
@@ -28,8 +30,9 @@ try {
   const page = await openPage(chrome.port);
   for (const cover of covers) {
     const png = await shoot(page, pathToFileURL(join(work, 'index.html')).href, cover);
-    writeFileSync(join(assets, `${cover.view}.png`), png);
-    console.log(`docs/.gitbook/assets/${cover.view}.png  ${cover.width * 2}x${cover.height * 2}`);
+    writeFileSync(cover.out, png);
+    const scale = cover.scale ?? 2;
+    console.log(`${cover.out.slice(root.length)}  ${cover.width * scale}x${cover.height * scale}`);
   }
   page.close();
 } catch (error) {
@@ -111,8 +114,8 @@ async function openPage(port) {
   return { send, close: () => socket.close() };
 }
 
-async function shoot(page, url, { view, width, height }) {
-  await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
+async function shoot(page, url, { view, width, height, scale = 2 }) {
+  await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false });
   await page.send('Page.navigate', { url: `${url}?view=${view}` });
   for (let i = 0; ; i++) {
     const { result } = await page.send('Runtime.evaluate', { expression: "document.body?.hasAttribute('data-ready') ?? false" });

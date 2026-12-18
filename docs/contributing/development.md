@@ -21,7 +21,7 @@ Requires Node.js 20 or newer.
 | `npm run typecheck` | TypeScript check of `src/` |
 | `npm run build` | Clears `dist/`, bundles `src/` with tsup (ESM + type definitions), copies `styles/` and fonts, and generates `dist/themes/*.css` |
 | `npm test` | Runs `test/*.test.mjs` against the build: WCAG contrast for every palette, token mapping, theme CSS output, syntax colouring, and the docs rules in [Adding a component](#adding-a-component) |
-| `npm run covers` | Builds the package, then redraws the README and docs cover images (`docs/.gitbook/assets/hero.png` and `palettes.png`). See [Cover images](#cover-images) |
+| `npm run covers` | Builds the package, then redraws the README and docs cover images (`docs/.gitbook/assets/hero.png` and `palettes.png`) and the landing's share image (`landing/public/social.png`). See [Cover images](#cover-images) |
 | `npm pack` | Builds `ai-atlaas-pixel-foundry-<version>.tgz`, exactly what npm would publish |
 
 `npm test` reads from `dist/`, so run `npm run build` first.
@@ -71,9 +71,9 @@ npm run dev
 | `src/Stage.tsx` | The game's title, controls, hints and score |
 | `src/game/` | Level maps (`levels.ts`), physics and drawing (`engine.ts`), the character (`sprites.ts`) and sound |
 | `src/Workshop.tsx`, `src/Worlds.tsx` | The sections below the game: toys, palettes and install |
-| `src/release.ts` | The version, component list and links. Update it after each release |
+| `src/release.ts` | The links, and the version and component list, which `vite.config.ts` reads from `package.json` and the docs catalog when the page builds |
 
-`npm run build` in `landing/` writes a static site to `landing/dist/`. Set `SITE_URL` to add the canonical link and share image.
+`npm run build` in `landing/` writes a static site to `landing/dist/`. Set `SITE_URL` to add the canonical link and share image. The share image, `landing/public/social.png`, is drawn with the cover images: run `npm run covers` at the repo root.
 
 ## Adding a component
 
@@ -142,7 +142,7 @@ The package is published under the **AI Atlaas** npm organization as `@ai-atlaas
 
 ## Cover images
 
-The cover images at the top of the README and the docs home are drawn with the package itself. `scripts/covers/covers.tsx` lays out both images with the real components, and `npm run covers` bundles it from `src/`, opens it in headless Chrome and saves each image at 2x.
+The cover images at the top of the README and the docs home are drawn with the package itself. `scripts/covers/covers.tsx` lays out both images with the real components, and `npm run covers` bundles it from `src/`, opens it in headless Chrome and saves each image at 2x. It also draws the landing's share image, with the logo and the crucible from `landing/src/`, at 1200×630, the size its `og:image` tags give.
 
 The component and palette counts come from the code, so run `npm run covers` after adding a component or a palette, or after any change that alters how the components look. To change what the images show, edit `covers.tsx` and `covers.css` in `scripts/covers/`.
 
