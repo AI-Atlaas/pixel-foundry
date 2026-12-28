@@ -4,6 +4,12 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Fixed**
+
+* The arrow, pointer and grab cursors are redrawn on the pixel grid. The arrow has an even diagonal edge and a sharp tip, the pointer's thumb is joined to the hand, and the grab cursor is an open hand that clicks from its palm instead of its empty corner.
+
 ## 0.7.0 (2026-12-19)
 
 **Added**
