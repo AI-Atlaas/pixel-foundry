@@ -1,6 +1,6 @@
 import { PixelButton } from '@ai-atlaas/pixel-foundry';
 import { AsciiWordmark } from './AsciiWordmark';
-import { LanguageLinks } from './LanguageMenu';
+import { LanguageMenu } from './LanguageMenu';
 import { useText } from './locale';
 import { links, version } from './release';
 
@@ -33,7 +33,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>Pixel Foundry {version}</span>
-          <LanguageLinks />
+          <LanguageMenu />
           <span>{t.free}</span>
         </div>
         <div className="footer-art"><AsciiWordmark /></div>

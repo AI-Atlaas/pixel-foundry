@@ -51,14 +51,8 @@ h2 { font-size: 40px; line-height: 44px; }
 @media (hover: hover) { .header-link:hover { text-decoration: underline; } }
 .menu-button { display: none; }
 .language-item { color: inherit; text-decoration: none; }
-.language-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
-.language-links a:not([aria-current]) { text-decoration: none; }
-.language-links a[aria-current] { color: var(--foreground); }
-@media (hover: hover) { .language-links a:hover { text-decoration: underline; } }
-.menu-languages { margin-top: var(--space-6); }
-.menu-languages a { display: flex; align-items: center; min-height: 44px; }
 /* Each language's name in its own script, on every page. */
-.language-item, .language-links, .language-button { font-family: var(--font-body); }
+.language-item, .language-button { font-family: var(--font-body); }
 .menu-list { display: grid; margin-top: var(--space-6); }
 .menu-list a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px dashed var(--line); font-size: var(--text-lg); text-decoration: none; }
 
@@ -241,7 +235,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 .footer-column h2 { margin-bottom: var(--space-2); color: var(--muted-foreground); font: 400 12px / 16px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 .footer-column a { display: flex; align-items: center; min-height: 32px; font-size: var(--text-sm); text-decoration: none; }
 @media (hover: hover) { .footer-column a:hover { text-decoration: underline; } }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-5) var(--space-7); border-top: 1px solid var(--line); color: var(--muted-foreground); font: 400 12px / 16px var(--font-mono); }
+.footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-5) var(--space-7); border-top: 1px solid var(--line); color: var(--muted-foreground); font: 400 12px / 16px var(--font-mono); }
 
 /* The ASCII wordmark: two characters per pixel, sized so the whole line fills the footer's width */
 .footer-art { container-type: inline-size; }
@@ -266,7 +260,7 @@ kbd { display: inline-grid; place-items: center; min-width: 24px; height: 24px; 
 
 @media (max-width: 999px) {
   .header-row { grid-template-columns: 1fr auto; }
-  .header-nav, .header-link, .language-button { display: none; }
+  .header-nav, .header-link { display: none; }
   .menu-button { display: inline-grid; }
   h2 { font-size: 36px; line-height: 40px; }
   .section { padding-block: var(--space-9); }

@@ -12,6 +12,9 @@ export const locales = [
   { tag: 'zh-Hans', name: '简体中文', path: 'zh/', rtl: false },
 ];
 
+/** Where the visitor's choice of language is kept in localStorage. */
+export const languageKey = 'pixel-foundry-language';
+
 export const localeOf = (tag: string) => locales.find((locale) => locale.tag === tag)!;
 
 /** A relative link from one language's page to another's, so the site works in any subfolder. */
