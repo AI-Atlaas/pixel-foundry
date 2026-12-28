@@ -6,19 +6,19 @@ export type Controls = {
   cart: string;
 };
 
+/** The blocks' ids. The panel shows their names from src/locales/. */
+export const blockNames = ['Left', 'Middle', 'Right'];
+
 export const startControls: Controls = { bridge: false, lift: 0, blocks: ['Middle'], spring: 2, cart: 'right' };
 
 export const columns = 26;
 export const rows = 11;
 
+/** Names and hints are in src/locales/, under game.machines, in the same order. */
 export type Level = {
-  name: string;
   /** The palette the page wears on this level. */
   preset: string;
   component: string;
-  /** What the mould makes. */
-  casting: string;
-  hint: string;
   /** Where the cable from the control panel reaches the machine, in tiles. */
   cable: [x: number, y: number];
   /** # ground, ~ melt, o pixel to collect, S start, M mould, v spikes, J spring */
@@ -27,11 +27,8 @@ export type Level = {
 
 export const levels: Level[] = [
   {
-    name: 'The bridge',
     preset: 'night-garden',
     component: 'PixelSwitch',
-    casting: 'switch',
-    hint: 'Turn on the bridge, then walk right to the mould.',
     cable: [10.5, 9],
     map: [
       '..........................',
@@ -48,11 +45,8 @@ export const levels: Level[] = [
     ],
   },
   {
-    name: 'The lift',
     preset: 'parchment',
     component: 'PixelSlider',
-    casting: 'slider',
-    hint: 'Stand on the lift, then drag the slider to the top.',
     cable: [12.5, 9],
     map: [
       '..........................',
@@ -69,11 +63,8 @@ export const levels: Level[] = [
     ],
   },
   {
-    name: 'The blocks',
     preset: 'pocket',
     component: 'PixelCheckboxGroup',
-    casting: 'checkbox',
-    hint: 'Two blocks help you cross. One is in the way.',
     cable: [13, 4],
     map: [
       '..........................',
@@ -90,11 +81,8 @@ export const levels: Level[] = [
     ],
   },
   {
-    name: 'The spring',
     preset: 'arcade',
     component: 'PixelNumberField',
-    casting: 'number field',
-    hint: 'Set the spring, then step on it. Mind the spikes.',
     cable: [9.5, 8.6],
     map: [
       '.....#########............',
@@ -111,11 +99,8 @@ export const levels: Level[] = [
     ],
   },
   {
-    name: 'The cart',
     preset: 'ocean',
     component: 'PixelToggleGroup',
-    casting: 'toggle group',
-    hint: 'Call the cart left and hop on. Send it right, and jump the post.',
     cable: [12.5, 8],
     map: [
       '..........................',

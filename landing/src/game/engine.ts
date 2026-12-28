@@ -1,5 +1,5 @@
 // The game world. React owns the controls and the text; this file owns the physics and the drawing.
-import { columns, levels, rows, startControls, type Controls } from './levels';
+import { blockNames, columns, levels, rows, startControls, type Controls } from './levels';
 import { crucibleColors, crucibleFace, crucibleOutlined, eachRun, hats } from './sprites';
 
 const tile = 16;
@@ -623,7 +623,6 @@ export class Game {
 
 type DrawRect = (x: number, y: number, w: number, h: number, color: string) => void;
 
-const blockNames = ['Left', 'Middle', 'Right'];
 const blockRects: Rect[] = [
   { x: 9 * tile, y: 8 * tile, w: 3 * tile, h: 3 * tile },
   { x: 12 * tile, y: 4 * tile, w: 2 * tile, h: 7 * tile },

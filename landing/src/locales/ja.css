@@ -1,0 +1,24 @@
+/* applyTheme() writes the font tokens inline, so these need !important. */
+:root:lang(ja) {
+  --font-pixel: "Geist Pixel", "DotGothic16", monospace !important;
+  --font-body: "Geist Sans", system-ui, sans-serif !important;
+  --font-mono: "Geist Mono", system-ui, sans-serif !important;
+}
+/* Break lines between phrases, not inside words. */
+:root:lang(ja) body { word-break: auto-phrase; line-break: strict; }
+
+/* DotGothic16 is drawn on a 16px grid, so titles use multiples of 16px, or of 8px for the smallest. */
+:root:lang(ja) h2 { font-size: 32px; line-height: 44px; }
+:root:lang(ja) .footer-column h2 { font-size: 12px; line-height: 16px; }
+:root:lang(ja) .slabs { font-size: 64px; }
+:root:lang(ja) .result-title { font-size: 24px; }
+:root:lang(ja) .console-title span { font-size: 24px; }
+:root:lang(ja) .px-dialog .pixel-title { font-size: 32px; line-height: 44px; }
+@media (max-width: 999px) { :root:lang(ja) .slabs { font-size: 48px; } }
+@media (max-width: 760px) {
+  :root:lang(ja) .slabs { font-size: 32px; }
+  :root:lang(ja) h2:not(.footer-column h2, .px-overlay-title) { font-size: 24px; line-height: 36px; }
+  :root:lang(ja) .px-dialog .pixel-title { font-size: 24px; line-height: 36px; }
+}
+@media (max-height: 820px) and (min-width: 761px) { :root:lang(ja) .slabs { font-size: 48px; } }
+@media (max-height: 500px) { :root:lang(ja) .slabs { font-size: 32px; } }

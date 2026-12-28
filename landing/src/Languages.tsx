@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Tabs } from '@base-ui/react/tabs';
 import { Icon, PixelButton, PixelCard, PixelCheckbox, PixelCodeBlock, PixelSlider, PixelSwitch } from '@ai-atlaas/pixel-foundry';
+import { useText } from './locale';
 import { links } from './release';
 import { Section, SectionHeading } from './Section';
 
@@ -68,6 +69,7 @@ function codeFor({ rtl, pixel, body, sound }: Language) {
 }
 
 export function Languages() {
+  const { languages: t, language: label, copyCode } = useText();
   const [active, setActive] = useState(languages[0].tag);
 
   // Each language's fonts load when its example is shown, so the page doesn't start with all of them.
@@ -79,26 +81,26 @@ export function Languages() {
 
   return (
     <Section id="languages">
-      <SectionHeading tag="Languages" title="Speaks more than English">
-        Write the labels in your language. The layout mirrors for right-to-left pages, and open pixel fonts cover the titles.
+      <SectionHeading tag={t.tag} title={t.title}>
+        {t.lede}
       </SectionHeading>
       <Tabs.Root value={active} onValueChange={setActive} className="language-tabs">
-        <Tabs.List className="px-tab-list" aria-label="Language">
+        <Tabs.List className="px-tab-list" aria-label={label}>
           {languages.map((language) => <Tabs.Tab key={language.tag} className="px-tab" value={language.tag} lang={language.tag} style={{ '--font-body': bodyFont(language) } as CSSProperties}>{language.name}</Tabs.Tab>)}
         </Tabs.List>
         {languages.map((language) => (
           <Tabs.Panel key={language.tag} value={language.tag} tabIndex={-1} className="language">
             <Example language={language} />
             <div className="language-code" style={{ '--font-mono': family('Geist Mono', language.body, 'monospace') } as CSSProperties}>
-              <PixelCodeBlock label="index.html" code={`<html lang="${language.tag}"${language.rtl ? ' dir="rtl"' : ''}>`} />
-              {language.pixel && <PixelCodeBlock label="styles.css" code={cssFor(language)} />}
-              <PixelCodeBlock label="App.tsx" code={codeFor(language)} />
+              <PixelCodeBlock label="index.html" copyLabel={copyCode} code={`<html lang="${language.tag}"${language.rtl ? ' dir="rtl"' : ''}>`} />
+              {language.pixel && <PixelCodeBlock label="styles.css" copyLabel={copyCode} code={cssFor(language)} />}
+              <PixelCodeBlock label="App.tsx" copyLabel={copyCode} code={codeFor(language)} />
             </div>
           </Tabs.Panel>
         ))}
       </Tabs.Root>
       <p className="note">
-        A few built-in words, such as "Cancel" in the alert dialog, are still in English. <a href={links.languages}>Read the languages guide</a>
+        {t.note} <a href={links.languages}>{t.guide}</a>
       </p>
     </Section>
   );

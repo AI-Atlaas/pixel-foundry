@@ -1,22 +1,24 @@
 import { PixelButton } from '@ai-atlaas/pixel-foundry';
 import { AsciiWordmark } from './AsciiWordmark';
+import { LanguageLinks } from './LanguageMenu';
+import { useText } from './locale';
 import { links, version } from './release';
 
-const columns = [
-  { title: 'Product', items: [['Components', links.components], ['Palettes', '#worlds'], ['Install', '#install']] },
-  { title: 'Docs', items: [['Quick start', links.quickStart], ['Documentation', links.docs], ['Changelog', links.changelog]] },
-  { title: 'Project', items: [['GitHub', links.github], ['npm', links.npm], ['License and credits', links.license]] },
-];
-
 export function Footer() {
+  const { footer: t, header, install } = useText();
+  const columns = [
+    { title: t.product, items: [[header.components, links.components], [header.palettes, '#worlds'], [install, '#install']] },
+    { title: t.docs, items: [[t.quickStart, links.quickStart], [t.documentation, links.docs], [t.changelog, links.changelog]] },
+    { title: t.project, items: [['GitHub', links.github], ['npm', links.npm], [t.license, links.license]] },
+  ];
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <p>Pixel-art components for React, built on Base UI. Free and open source.</p>
+            <p>{t.text}</p>
             <div className="row">
-              <PixelButton size="sm" nativeButton={false} render={<a href="#install" />}>Install</PixelButton>
+              <PixelButton size="sm" nativeButton={false} render={<a href="#install" />}>{install}</PixelButton>
               <PixelButton size="sm" variant="outline" nativeButton={false} render={<a href={links.github} />}>GitHub</PixelButton>
             </div>
           </div>
@@ -29,10 +31,11 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <p className="footer-bottom">
+        <div className="footer-bottom">
           <span>Pixel Foundry {version}</span>
-          <span>Free under the MIT license</span>
-        </p>
+          <LanguageLinks />
+          <span>{t.free}</span>
+        </div>
         <div className="footer-art"><AsciiWordmark /></div>
       </div>
     </footer>

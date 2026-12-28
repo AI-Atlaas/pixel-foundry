@@ -25,6 +25,8 @@ export default defineConfig({
   define: { __RELEASE__: JSON.stringify(releaseFacts()) },
   // The package is linked from the repo root, which has its own React.
   resolve: { dedupe: ['react', 'react-dom', '@base-ui/react'] },
+  // One page for each language in src/locale.tsx.
+  build: { rolldownOptions: { input: ['', 'fr/', 'ar/', 'he/', 'fa/', 'ja/', 'zh/'].map((path) => `${path}index.html`) } },
   server: { port: 5190, strictPort: true, fs: { allow: ['..'] } },
   preview: { port: 5191, strictPort: true },
 });
