@@ -37,6 +37,19 @@ test('geometry settings map to tokens', () => {
   assert.equal(tokens(defaults)['--control-height'], '40px');
 });
 
+test('pixel cursors click on a drawn pixel', () => {
+  const t = tokens(defaults);
+  for (const name of ['arrow', 'pointer', 'grab']) {
+    const [, uri, x, y] = t[`--cursor-${name}`].match(/^url\("data:image\/svg\+xml,([^"]+)"\) (\d+) (\d+), /);
+    const svg = decodeURIComponent(uri);
+    const scale = Number(svg.match(/width="(\d+)"/)[1]) / 16;
+    const [px, py] = [Math.floor(x / scale), Math.floor(y / scale)];
+    const runs = [...svg.matchAll(/M(\d+) (\d+)h(\d+)/g)].map((m) => m.slice(1).map(Number));
+    assert.ok(runs.every(([left, top, width]) => left + width <= 16 && top < 16), `${name} fits the 16×16 grid`);
+    assert.ok(runs.some(([left, top, width]) => top === py && px >= left && px < left + width), `${name} clicks at ${px},${py}`);
+  }
+});
+
 test('preset CSS has light and dark blocks', () => {
   const css = presetCSS('ocean');
   assert.match(css, /:root \{[\s\S]*color-scheme: light;/);
