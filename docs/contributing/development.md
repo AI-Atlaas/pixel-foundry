@@ -103,6 +103,8 @@ npm run dev
 
 The page is built once per language: English at `/`, then `/fr/`, `/ar/`, `/he/`, `/fa/`, `/ja/` and `/zh/` (Simplified Chinese). Change the text in `src/locales/en.tsx` first, then in the other files. `npm run typecheck` fails when a language is missing a message, but it can't tell when a translation is out of date.
 
+The built page at `/` sends visitors to their own language: the one they last chose in the footer's language menu, or else the first of their browser's languages that has a page. The other addresses never redirect. The dev server doesn't redirect either.
+
 To add a language:
 
 1. Copy `src/locales/en.tsx` and translate it. Ask a native speaker to review it.

@@ -17,9 +17,28 @@ await build({
   ssr: { noExternal: true },
 });
 
-const { render, locales, linkTo } = await import(new URL('entry-server.js', serverDir).href);
+const { render, locales, linkTo, languageKey } = await import(new URL('entry-server.js', serverDir).href);
 const fonts = await readdir(new URL('dist/assets/', root));
 const site = process.env.SITE_URL && new URL(process.env.SITE_URL).href;
+
+// The main address opens in the visitor's language: the one they chose in the footer, or else the first
+// of their browser's languages that has a page. The other addresses never redirect, so a shared link
+// stays in its language. It runs in the head, before the English page shows.
+function openInOwnLanguage(pages, key) {
+  let chosen = null;
+  try { chosen = localStorage.getItem(key); } catch { /* Storage is blocked. */ }
+  let path = pages[chosen];
+  for (const language of path === undefined ? navigator.languages : []) {
+    // The Chinese page is in Simplified characters, so it isn't offered for Traditional ones.
+    if (/^zh\b.*-(hant|tw|hk|mo)\b/i.test(language)) continue;
+    const base = language.toLowerCase().split('-')[0];
+    path = pages[{ zh: 'zh-Hans', iw: 'he' }[base] ?? base];
+    if (path !== undefined) break;
+  }
+  if (path) location.replace(`./${path}${location.search}${location.hash}`);
+}
+const pages = Object.fromEntries(locales.map(({ tag, path }) => [tag, path]));
+const redirect = `<script>(${openInOwnLanguage})(${JSON.stringify(pages)}, ${JSON.stringify(languageKey)})</script>`;
 
 for (const { tag, path } of locales) {
   const page = new URL(`dist/${path}index.html`, root);
@@ -46,6 +65,7 @@ for (const { tag, path } of locales) {
   }
 
   await writeFile(page, html
+    .replace('<meta charset="utf-8">', (meta) => (path ? meta : `${meta}\n  ${redirect}`))
     .replace('</head>', () => `  ${head.join('\n  ')}\n</head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${render(tag)}</div>`));
   console.log(`Prerendered dist/${path}index.html`);

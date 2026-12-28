@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Drawer } from '@base-ui/react/drawer';
 import { Icon } from '@ai-atlaas/pixel-foundry';
-import { LanguageLinks, LanguageMenu } from './LanguageMenu';
 import { localeOf, useText } from './locale';
 import { Logo } from './Logo';
 import { links, minorVersion } from './release';
@@ -33,7 +32,6 @@ export function Header() {
           </nav>
           <div className="header-actions">
             <a className="header-link" href={links.github}>GitHub</a>
-            <LanguageMenu />
             <a className="px-button sm" href="#install">{text.install}</a>
             <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection={localeOf(text.tag).rtl ? 'left' : 'right'}>
               <Drawer.Trigger className="px-icon-control menu-button" aria-label={t.menu}><Icon name="menu" /></Drawer.Trigger>
@@ -52,7 +50,6 @@ export function Header() {
                         <a href={links.docs}>{t.docs}</a>
                         <a href={links.github}>GitHub</a>
                       </nav>
-                      <LanguageLinks className="menu-languages" />
                     </Drawer.Content>
                   </Drawer.Popup>
                 </Drawer.Viewport>
