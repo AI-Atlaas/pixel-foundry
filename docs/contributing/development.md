@@ -93,9 +93,22 @@ npm run dev
 | `src/Stage.tsx` | The game's title, controls, hints and score |
 | `src/game/` | Level maps (`levels.ts`), physics and drawing (`engine.ts`), the character (`sprites.ts`) and sound |
 | `src/Workshop.tsx`, `src/Worlds.tsx` | The sections below the game: toys, palettes and install |
+| `src/locales/` | The page's text, one file per language, with the fonts and sizes that language needs |
+| `src/locale.tsx` | The list of languages and their addresses |
 | `src/release.ts` | The links, and the version and component list, which `vite.config.ts` reads from `package.json` and the docs catalog when the page builds |
 
-`npm run build` in `landing/` writes a static site to `landing/dist/`. Set `SITE_URL` to add the canonical link and share image. The share image, `landing/public/social.png`, is drawn with the cover images: run `npm run covers` at the repo root.
+`npm run build` in `landing/` writes a static site to `landing/dist/`. Set `SITE_URL` to add the canonical link, the links between languages and the share image. The share image, `landing/public/social.png`, is drawn with the cover images: run `npm run covers` at the repo root.
+
+### Languages on the landing page
+
+The page is built once per language: English at `/`, then `/fr/`, `/ar/`, `/he/`, `/fa/`, `/ja/` and `/zh/` (Simplified Chinese). Change the text in `src/locales/en.tsx` first, then in the other files. `npm run typecheck` fails when a language is missing a message, but it can't tell when a translation is out of date.
+
+To add a language:
+
+1. Copy `src/locales/en.tsx` and translate it. Ask a native speaker to review it.
+2. If Geist doesn't cover its script, add fonts and title sizes in a `.css` file beside it, as the [Languages](../getting-started/languages.md) guide describes. Arabic, Hebrew and Persian share `rtl.css`.
+3. Add a `src/main.<tag>.tsx` and a `<tag>/index.html`, like the Japanese ones.
+4. Add it to `src/locale.tsx`, `src/entry-server.tsx`, `vite.config.ts` and `public/sitemap.xml`.
 
 ## Adding a component
 

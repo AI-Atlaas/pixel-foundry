@@ -1,0 +1,23 @@
+/* applyTheme() writes the font tokens inline, so these need !important. */
+:root:lang(zh-Hans) {
+  --font-pixel: "Geist Pixel", "Fusion Pixel 12px Proportional SC", monospace !important;
+  --font-body: "Geist Sans", system-ui, sans-serif !important;
+  --font-mono: "Geist Mono", system-ui, sans-serif !important;
+}
+:root:lang(zh-Hans) body { line-break: strict; }
+
+/* Fusion Pixel is drawn on a 12px grid, so titles use multiples of 12px. */
+:root:lang(zh-Hans) h2 { font-size: 36px; line-height: 48px; }
+:root:lang(zh-Hans) .footer-column h2 { font-size: 12px; line-height: 16px; }
+:root:lang(zh-Hans) .slabs { font-size: 72px; }
+:root:lang(zh-Hans) .result-title { font-size: 24px; }
+:root:lang(zh-Hans) .console-title span { font-size: 24px; }
+:root:lang(zh-Hans) .px-dialog .pixel-title { font-size: 36px; line-height: 44px; }
+@media (max-width: 999px) { :root:lang(zh-Hans) .slabs { font-size: 60px; } }
+@media (max-width: 760px) {
+  :root:lang(zh-Hans) .slabs { font-size: 48px; }
+  :root:lang(zh-Hans) h2:not(.footer-column h2, .px-overlay-title) { font-size: 24px; line-height: 36px; }
+  :root:lang(zh-Hans) .px-dialog .pixel-title { font-size: 24px; line-height: 36px; }
+}
+@media (max-height: 820px) and (min-width: 761px) { :root:lang(zh-Hans) .slabs { font-size: 48px; } }
+@media (max-height: 500px) { :root:lang(zh-Hans) .slabs { font-size: 36px; } }

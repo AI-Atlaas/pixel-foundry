@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import {
   Icon, PixelButton, PixelCard, PixelCheckboxGroup, PixelCopyButton, PixelNumberField, PixelSlider, PixelSwitch, PixelToggleGroup,
 } from '@ai-atlaas/pixel-foundry';
 import { Game, type Action, type Sound } from './game/engine';
-import { levels, pixelsPerLevel, startControls, type Controls } from './game/levels';
+import { blockNames, levels, pixelsPerLevel, startControls, type Controls } from './game/levels';
 import { playSound } from './game/sound';
+import { useText } from './locale';
 import { components, installCommand, version } from './release';
 
 // Base UI is a peer dependency, so npm 7 and newer install it along with the package.
@@ -26,6 +28,8 @@ function controlUses(target: EventTarget | null, code: string) {
 }
 
 export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWorld: (preset: string) => void }) {
+  const text = useText();
+  const t = text.game;
   const [mode, setMode] = useState<Mode>('title');
   const [level, setLevel] = useState(0);
   const [controls, setControls] = useState<Controls>(startControls);
@@ -131,20 +135,29 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
     if (event.pointerType === 'mouse' && mode === 'playing') setTimeout(focusGame, 0);
   }
 
-  const current = levels[level];
+  const current = { ...levels[level], ...t.machines[level] };
   const set = (change: Partial<Controls>) => setControls((all) => ({ ...all, ...change }));
   const machine: ReactNode[] = [
-    <PixelSwitch label="Bridge" checked={controls.bridge} onCheckedChange={(bridge) => set({ bridge })} />,
-    <PixelSlider label="Lift height" value={controls.lift} onChange={(lift) => set({ lift })} />,
-    <PixelCheckboxGroup label="Blocks" options={['Left', 'Middle', 'Right']} value={controls.blocks} onValueChange={(blocks) => set({ blocks })} />,
-    <PixelNumberField label="Spring power" min={1} max={9} value={controls.spring} onValueChange={(spring) => { if (spring !== null) set({ spring }); }} />,
-    <PixelToggleGroup
-      label="Cart"
-      defaultValue="right"
-      value={[controls.cart]}
-      onValueChange={([cart]) => { if (cart) set({ cart }); }}
-      options={[{ value: 'left', label: 'Left' }, { value: 'stop', label: 'Stop' }, { value: 'right', label: 'Right' }]}
-    />,
+    <PixelSwitch label={t.bridge} checked={controls.bridge} onCheckedChange={(bridge) => set({ bridge })} />,
+    <PixelSlider label={t.lift} value={controls.lift} onChange={(lift) => set({ lift })} />,
+    <LeftToRight>
+      <PixelCheckboxGroup
+        label={t.blocks}
+        options={t.blockNames}
+        value={controls.blocks.map((name) => t.blockNames[blockNames.indexOf(name)])}
+        onValueChange={(names) => set({ blocks: names.map((name) => blockNames[t.blockNames.indexOf(name)]) })}
+      />
+    </LeftToRight>,
+    <PixelNumberField label={t.spring} min={1} max={9} value={controls.spring} onValueChange={(spring) => { if (spring !== null) set({ spring }); }} />,
+    <LeftToRight>
+      <PixelToggleGroup
+        label={t.cart}
+        defaultValue="right"
+        value={[controls.cart]}
+        onValueChange={([cart]) => { if (cart) set({ cart }); }}
+        options={[{ value: 'left', label: t.left }, { value: 'stop', label: t.stop }, { value: 'right', label: t.right }]}
+      />
+    </LeftToRight>,
   ];
 
   return (
@@ -153,7 +166,7 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
       id="top"
       ref={section}
       data-mode={mode}
-      aria-label="The game"
+      aria-label={t.label}
       onPointerMove={(event) => {
         const box = event.currentTarget.getBoundingClientRect();
         game.current?.look(event.clientX - box.left, event.clientY - box.top);
@@ -163,38 +176,38 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
 
       {mode === 'title' ? (
         <div className="title">
-          <p className="hero-chip">{version} · MIT · React 18 and 19</p>
-          <h1 className="slabs"><span>Play the</span> <span>components</span></h1>
+          <p className="hero-chip">{t.chip(version)}</p>
+          <h1 className="slabs"><span>{t.title[0]}</span> <span>{t.title[1]}</span></h1>
           <p className="hero-lede">
-            Pixel Foundry is a pixel-art component library for React. Its real switches, sliders and checkboxes run this game.
+            {t.lede}
           </p>
           <div className="title-actions">
-            <PixelButton size="lg" onClick={start}>Start game</PixelButton>
+            <PixelButton size="lg" onClick={start}>{text.start}</PixelButton>
             <div className="hero-command">
-              <code><span aria-hidden="true">$ </span>{shortInstall}</code>
-              <PixelCopyButton variant="ghost" size="sm" text={shortInstall} aria-label="Copy install command">Copy</PixelCopyButton>
+              <code dir="ltr"><span aria-hidden="true">$ </span>{shortInstall}</code>
+              <PixelCopyButton variant="ghost" size="sm" text={shortInstall} copiedLabel={text.copied} aria-label={t.copyInstall}>{text.copy}</PixelCopyButton>
             </div>
           </div>
         </div>
       ) : (
         <div className="hud">
-          <h1 className="px-visually-hidden">Pixel Foundry: pixel-art components for React</h1>
-          <nav className="level-nav" aria-label="Levels">
-            {levels.map((item, index) => (
-              <button key={item.name} type="button" className="level-button" aria-current={index === level ? 'step' : undefined} aria-label={`Level ${index + 1}: ${item.name}`} onClick={() => goTo(index)}>
+          <h1 className="px-visually-hidden">{t.summary}</h1>
+          <nav className="level-nav" aria-label={t.levels}>
+            {t.machines.map((item, index) => (
+              <button key={item.name} type="button" className="level-button" aria-current={index === level ? 'step' : undefined} aria-label={t.level(index + 1, item.name)} onClick={() => goTo(index)}>
                 {index + 1}
               </button>
             ))}
           </nav>
 
           <div className="hud-status">
-            <span className="pixel-count"><i aria-hidden="true" />{total}/{levels.length * pixelsPerLevel}<span className="px-visually-hidden"> pixels found</span></span>
-            <button type="button" className="hud-button sound" aria-label="Sound" title="Sound" aria-pressed={sound} onClick={() => { setSound(!sound); if (!sound) playSound('pixel'); }}>
+            <span className="pixel-count"><i aria-hidden="true" />{total}/{levels.length * pixelsPerLevel}<span className="px-visually-hidden"> {t.pixelsFound}</span></span>
+            <button type="button" className="hud-button sound" aria-label={t.sound} title={t.sound} aria-pressed={sound} onClick={() => { setSound(!sound); if (!sound) playSound('pixel'); }}>
               <svg width="24" height="24" viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
                 <path fill="currentColor" d={sound ? 'M1 4h2V3h1V2h1V1h1v10H5v-1H4V9H3V8H1zM8 4h1v4H8zM10 2h1v8h-1z' : 'M1 4h2V3h1V2h1V1h1v10H5v-1H4V9H3V8H1zM8 4h1v1h1v2H9v1H8V7h1V5H8zM11 4h1v1h-1zM11 7h1v1h-1z'} />
               </svg>
             </button>
-            <button type="button" className="hud-button quit" onClick={() => { setMode('title'); game.current!.load(level); setControls(startControls); }}>Quit</button>
+            <button type="button" className="hud-button quit" onClick={() => { setMode('title'); game.current!.load(level); setControls(startControls); }}>{t.quit}</button>
           </div>
 
           <PixelCard className="console" key={mode === 'playing' ? level : mode} onPointerUp={afterPointer}>
@@ -205,16 +218,16 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
               </>
             )}
             {mode === 'won' && (
-              <Result title={`You cast a ${current.casting}`} text={`${found[level]} of ${pixelsPerLevel} pixels found. Next stop: another palette.`}>
-                <PixelButton autoFocus onClick={() => goTo(level + 1)}>Next level <Icon name="arrow" size={12} /></PixelButton>
-                <PixelButton variant="outline" onClick={() => goTo(level)}>Play again</PixelButton>
+              <Result title={t.won(current.casting)} text={t.wonText(found[level], pixelsPerLevel)}>
+                <PixelButton autoFocus onClick={() => goTo(level + 1)}>{t.next} <Icon name="arrow" size={12} /></PixelButton>
+                <PixelButton variant="outline" onClick={() => goTo(level)}>{t.again}</PixelButton>
               </Result>
             )}
             {mode === 'finished' && (
-              <Result title="You ran the whole foundry" text={`Five machines, five real components, and ${total} of ${levels.length * pixelsPerLevel} pixels. There are ${components.length - levels.length} more where those came from.`}>
-                <PixelCopyButton autoFocus text={installCommand}>Copy install command</PixelCopyButton>
-                <PixelButton variant="outline" nativeButton={false} render={<a href="#workshop" />}>Visit the workshop</PixelButton>
-                <PixelButton variant="ghost" onClick={() => { setFound(levels.map(() => 0)); goTo(0); }}>Start over</PixelButton>
+              <Result title={t.finished} text={t.finishedText(total, levels.length * pixelsPerLevel, components.length - levels.length)}>
+                <PixelCopyButton autoFocus text={installCommand} copiedLabel={text.copied}>{t.copyInstall}</PixelCopyButton>
+                <PixelButton variant="outline" nativeButton={false} render={<a href="#workshop" />}>{t.visit}</PixelButton>
+                <PixelButton variant="ghost" onClick={() => { setFound(levels.map(() => 0)); goTo(0); }}>{t.over}</PixelButton>
               </Result>
             )}
           </PixelCard>
@@ -222,27 +235,32 @@ export function Stage({ theme, hat, onWorld }: { theme: Theme; hat: string; onWo
           {mode === 'playing' && (
             <div className="help">
               <p role="status">
-                {falls > 1 && level === 2 ? 'Try the left and right blocks, with the middle one off.'
-                  : falls > 1 && level === 3 ? 'Five or six is about right.'
+                {falls > 1 && level === 2 ? t.blocksHelp
+                  : falls > 1 && level === 3 ? t.springHelp
                     : current.hint}
               </p>
-              <p className="keys"><kbd>A</kbd><kbd>D</kbd> walk <kbd>W</kbd> jump <span>or use the arrow keys</span></p>
+              <p className="keys">{t.keys((key) => <kbd>{key}</kbd>)}</p>
             </div>
           )}
         </div>
       )}
 
-      <div ref={focusPoint} tabIndex={-1} className="focus-point" role="application" aria-label={`${current.name}. Use A and D to walk and W to jump.`} />
+      <div ref={focusPoint} tabIndex={-1} className="focus-point" role="application" aria-label={t.focus(current.name)} />
 
       {mode === 'playing' && (
         <div className="pad">
-          <PadButton action="left" label="Walk left" game={game} turn={180} />
-          <PadButton action="right" label="Walk right" game={game} turn={0} />
-          <PadButton action="jump" label="Jump" game={game} turn={270} />
+          <PadButton action="left" label={t.walkLeft} game={game} turn={180} />
+          <PadButton action="right" label={t.walkRight} game={game} turn={0} />
+          <PadButton action="jump" label={t.jump} game={game} turn={270} />
         </div>
       )}
     </section>
   );
+}
+
+/** Left and right on these controls match the game, so they stay left to right on every page. */
+function LeftToRight({ children }: { children: ReactNode }) {
+  return <DirectionProvider direction="ltr"><div dir="ltr">{children}</div></DirectionProvider>;
 }
 
 function Result({ title, text, children }: { title: string; text: string; children: ReactNode }) {

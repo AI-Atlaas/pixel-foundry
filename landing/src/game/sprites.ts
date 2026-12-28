@@ -23,22 +23,19 @@ export const crucible = [
 /** Where the game and the toys draw the crucible's eyes (one pixel wide, two tall) and feet. */
 export const crucibleFace = { eyes: [5, 10], eyeY: 6, feet: [4, 9] };
 
-export const hats: Record<string, { label: string; rows: string[] }> = {
-  none: { label: 'No hat', rows: [] },
+/** Their names are in src/locales/, under workshop.hats. */
+export const hats: Record<string, { rows: string[] }> = {
+  none: { rows: [] },
   wizard: {
-    label: 'Wizard hat',
     rows: ['........fff.....', '.......ffpf.....', '......ffff......', '......fffff.....', '.....ffpfff.....', '.....ffffff.....', '....ffffpfff....', '....pppppppp....', '..ffffffffffff..'],
   },
   beanie: {
-    label: 'Beanie',
     rows: ['.......pp.......', '.......pp.......', '.....ffffff.....', '....fpfpfpff....', '...ffpfpfpfff...', '...pppppppppp...'],
   },
   helmet: {
-    label: 'Hard hat',
     rows: ['......pppp......', '....ppfppfpp....', '...pppfppfppp...', '...pppfppfppp...', '.ffffffffffffff.'],
   },
   crown: {
-    label: 'Crown',
     rows: ['...p...pp...p...', '...pp.pppp.pp...', '...pppppppppp...', '...ppfppppfpp...', '...pppppppppp...'],
   },
 };
