@@ -4,6 +4,8 @@ description: A link that looks like a button.
 
 # Link button
 
+{% @pixel-foundry/demo demo="link-button" %}
+
 A link with the look of a [Button](button.md). Use it to go to another page or download a file. Use a button for actions on the page.
 
 ## Import
