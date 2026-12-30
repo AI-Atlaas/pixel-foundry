@@ -32,7 +32,9 @@ Requires Node.js 20 or newer.
 ├── src/
 │   ├── index.ts          public exports
 │   ├── core.tsx          button, switch, checkbox, slider, select, modal
-│   ├── extras.tsx        the other 28 components
+│   ├── extras.tsx        the other 31 components
+│   ├── copy.ts           enableCopyButtons() for pages without React
+│   ├── copy-text.ts      clipboard code shared by copy.ts and PixelCopyButton
 │   ├── highlight.ts      highlightCode() for PixelCodeBlock
 │   ├── icon.tsx          Icon + icon names
 │   ├── click-effects.tsx
@@ -48,7 +50,7 @@ Requires Node.js 20 or newer.
 │   ├── prepare-release.mjs   bumps the version and dates the changelog
 │   └── release-notes.mjs     prints a version's changelog notes
 ├── .github/workflows/    Prepare release, Publish to npm, Deploy demos
-├── test/                theme.test.mjs, highlight.test.mjs, docs.test.mjs
+├── test/                theme.test.mjs, highlight.test.mjs, copy.test.mjs, docs.test.mjs
 ├── docs/                 this GitBook documentation
 ├── gitbook-integration/  the live demos and the GitBook block that embeds them
 ├── landing/             the landing page, a small game run by the components

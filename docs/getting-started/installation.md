@@ -20,6 +20,7 @@ description: Requirements and framework-specific setup.
 | --- | --- |
 | `@ai-atlaas/pixel-foundry` | React components, `Icon`, `ClickEffects` and the theme helpers |
 | `@ai-atlaas/pixel-foundry/theme` | Theme helpers only. No React, so you can use them on the server or in build scripts |
+| `@ai-atlaas/pixel-foundry/copy` | `enableCopyButtons()`, for [pages that don't load React](../components/copy-button.md#without-react-on-the-page) |
 | `@ai-atlaas/pixel-foundry/styles.css` | Component styles and `@font-face` rules |
 | `@ai-atlaas/pixel-foundry/base.css` | Optional page styles: background, reading text and pixel cursors on the whole page |
 | `@ai-atlaas/pixel-foundry/themes/<name>.css` | One palette: light tokens on `:root`, dark tokens on `.dark` |

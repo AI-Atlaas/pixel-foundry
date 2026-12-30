@@ -1,21 +1,36 @@
 ---
-description: Text inputs styled with the px-input class.
+description: A text input with a label.
 ---
 
 # Input
 
 {% @pixel-foundry/demo demo="input" %}
 
-Pixel Foundry has no text input wrapper. Use Base UI's `Input` (or a plain `<input>`) with the `px-input` class.
+A text input with a label above it.
+
+## Import
+
+```tsx
+import { PixelInput } from '@ai-atlaas/pixel-foundry';
+```
 
 ## Usage
 
 ```tsx
-import { Input } from '@base-ui/react/input';
-
-<label className="field-label" htmlFor="name">Player name</label>
-<Input id="name" className="px-input" placeholder="e.g. pixel_pioneer" />
-<Input className="px-input" aria-invalid="true" aria-label="Invalid name" />
+<PixelInput label="Player name" placeholder="e.g. pixel_pioneer" />
+<PixelInput label="Email" type="email" name="email" required />
+<PixelInput label="Player name" defaultValue="??" aria-invalid="true" />
 ```
 
-`aria-invalid="true"` switches the input to the error style.
+`aria-invalid="true"` switches the input to the error style. `disabled` fades it.
+
+For a different layout, such as a `<textarea>`, use the classes: `field-label` on the label and `px-input` on the field.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `ReactNode` | | Visible label |
+| `id` | `string` | Generated | The input's `id`, which the label points to |
+| `className` | `string` | | Extra classes for the input |
+| …rest | Base UI `Input` props | | `value`, `onValueChange`, `type`, `placeholder`, `disabled`, … |

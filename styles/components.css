@@ -56,6 +56,7 @@
 .px-input,.px-select{padding-block:max(2px,calc((var(--control-height) - 1.5em - 2 * var(--pixel)) / 2))}
 .px-input::placeholder{color:var(--muted-foreground)}
 .px-input[aria-invalid=true]{border-color:var(--destructive);color:var(--destructive)}
+.px-input:is(:disabled,[data-disabled]){background:var(--secondary);color:var(--muted-foreground);opacity:.55}
 .field-label{display:block;font-size:var(--text-label);color:var(--foreground);margin-bottom:var(--space-2);line-height:1.5}
 .switch-label{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);font-size:var(--text-base);cursor:pointer;min-height:var(--control-sm)}
 .px-switch{display:flex;align-items:center;flex-shrink:0;width:38px;height:22px;padding:2px;border:var(--pixel) solid var(--foreground);background:var(--secondary);cursor:pointer}
@@ -177,6 +178,9 @@
   border: 0;
   outline: none;
 }
+/* The group fades as one, with its border and arrow. */
+.px-combobox-group:has(.px-input:disabled) { background: var(--secondary); opacity: .55; }
+.px-combobox-group .px-input:disabled { opacity: 1; }
 .px-combobox-actions {
   display: flex;
   align-self: stretch;
@@ -542,10 +546,6 @@
   font: var(--text-label) / 1.5 var(--font-body);
 }
 .px-fieldset-fields { display: grid; gap: 12px; }
-.px-fieldset:disabled .px-input {
-  background: var(--secondary);
-  color: var(--muted-foreground);
-}
 .px-stepper {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -556,7 +556,7 @@
 }
 .px-stepper .px-toggle:first-child { border-inline-end: 0; }
 .px-stepper .px-toggle:last-child { border-inline-start: 0; }
-.px-stepper .px-toggle[data-disabled] {
+.px-stepper .px-toggle:is(:disabled, [data-disabled]) {
   opacity: .55;
   color: var(--muted-foreground);
   background: var(--secondary);

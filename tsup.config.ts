@@ -17,4 +17,11 @@ export default defineConfig([
     dts: true,
     sourcemap: true,
   },
+  {
+    // Copy buttons for pages without React.
+    entry: { copy: 'src/copy.ts' },
+    format: ['esm'],
+    dts: true,
+    sourcemap: true,
+  },
 ]);

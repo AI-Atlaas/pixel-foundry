@@ -16,7 +16,7 @@ Every component has its own page with a live demo, usage example and props table
 
 | Group | Components |
 | --- | --- |
-| Actions | [Button](button.md) · [Copy button](copy-button.md) · [Toggle](toggle.md) · [Toggle group](toggle-group.md) · [Toolbar](toolbar.md) |
+| Actions | [Button](button.md) · [Link button](link-button.md) · [Copy button](copy-button.md) · [Toggle](toggle.md) · [Toggle group](toggle-group.md) · [Toolbar](toolbar.md) |
 | Forms | [Checkbox](checkbox.md) · [Checkbox group](checkbox-group.md) · [Switch](switch.md) · [Radio group](radio-group.md) · [Select](select.md) · [Combobox](combobox.md) · [Autocomplete](autocomplete.md) · [Slider](slider.md) · [Range slider](range-slider.md) · [Number field](number-field.md) · [OTP field](otp-field.md) · [Fieldset](fieldset.md) · [Input](input.md) |
 | Overlays | [Modal](modal.md) · [Alert dialog](alert-dialog.md) · [Drawer](drawer.md) · [Popover](popover.md) · [Preview card](preview-card.md) · [Tooltip](tooltip.md) · [Toast](toast.md) |
 | Menus & navigation | [Context menu](context-menu.md) · [Menubar](menubar.md) · [Navigation menu](navigation-menu.md) |

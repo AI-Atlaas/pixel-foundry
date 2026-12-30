@@ -26,6 +26,8 @@ import { PixelButton, Icon } from '@ai-atlaas/pixel-foundry';
 <PixelButton disabled>Unavailable</PixelButton>
 ```
 
+To link to another page, use a [Link button](link-button.md).
+
 ## Sizes
 
 Buttons come in three heights. `md` is the default.

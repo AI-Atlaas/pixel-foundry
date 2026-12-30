@@ -29,6 +29,7 @@
 * [Fieldset](components/fieldset.md)
 * [Icons](components/icons.md)
 * [Input](components/input.md)
+* [Link button](components/link-button.md)
 * [Menubar](components/menubar.md)
 * [Meter](components/meter.md)
 * [Modal](components/modal.md)
