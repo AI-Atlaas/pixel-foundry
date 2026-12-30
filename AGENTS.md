@@ -10,3 +10,4 @@ Read [docs/contributing/development.md](docs/contributing/development.md) before
 - **Redraw the covers** with `npm run covers` after adding a component or palette, and update the component count in `README.md` and `docs/README.md`.
 - Use theme tokens in `styles/components.css`, never hard-coded colors, and keep text at 4.5:1 contrast or better.
 - Don't edit `dist/`. It's built by `npm run build`.
+- **Keep agent rules in this file only.** `CLAUDE.md` and `GEMINI.md` just import it, so change rules here, never there. If a tool doesn't read `AGENTS.md`, add a file for it that points here instead of copying the rules.
