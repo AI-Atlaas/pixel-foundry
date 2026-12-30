@@ -1,9 +1,11 @@
+import { PixelBadge } from '@ai-atlaas/pixel-foundry';
+
 export default function BadgeDemo() {
   return (
     <div className="demo-row">
-      <span className="px-badge">In progress</span>
-      <span className="px-badge success">Online</span>
-      <span className="px-badge warning">Rare item</span>
+      <PixelBadge>In progress</PixelBadge>
+      <PixelBadge variant="success">Online</PixelBadge>
+      <PixelBadge variant="warning">Rare item</PixelBadge>
     </div>
   );
 }
