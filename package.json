@@ -32,6 +32,10 @@
       "types": "./dist/theme.d.ts",
       "import": "./dist/theme.js"
     },
+    "./copy": {
+      "types": "./dist/copy.d.ts",
+      "import": "./dist/copy.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./base.css": "./dist/base.css",
     "./themes/*": "./dist/themes/*",

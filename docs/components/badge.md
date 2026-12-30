@@ -1,17 +1,33 @@
 ---
-description: Small status labels, styled with the px-badge class.
+description: A small status label.
 ---
 
 # Badge
 
 {% @pixel-foundry/demo demo="badge" %}
 
-Badges are a CSS class, not a component.
+A small label for a status or category.
+
+## Import
+
+```tsx
+import { PixelBadge } from '@ai-atlaas/pixel-foundry';
+```
 
 ## Usage
 
 ```tsx
-<span className="px-badge">In progress</span>
-<span className="px-badge success">Online</span>
-<span className="px-badge warning">Rare item</span>
+<PixelBadge>In progress</PixelBadge>
+<PixelBadge variant="success">Online</PixelBadge>
+<PixelBadge variant="warning">Rare item</PixelBadge>
 ```
+
+Without React, use the class: `<span class="px-badge success">`.
+
+## Props
+
+Accepts every `<span>` prop, plus:
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `variant` | `'default' \| 'success' \| 'warning'` | `'default'` |

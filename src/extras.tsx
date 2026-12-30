@@ -1,5 +1,5 @@
 
-import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ComponentProps, type ReactNode, type RefObject } from 'react';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Avatar } from '@base-ui/react/avatar';
@@ -19,6 +19,7 @@ import { Toolbar } from '@base-ui/react/toolbar';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { ContextMenu } from '@base-ui/react/context-menu';
 import { Fieldset } from '@base-ui/react/fieldset';
+import { Input } from '@base-ui/react/input';
 import { Menu } from '@base-ui/react/menu';
 import { Menubar } from '@base-ui/react/menubar';
 import { Meter } from '@base-ui/react/meter';
@@ -29,7 +30,8 @@ import { RadioGroup } from '@base-ui/react/radio-group';
 import { Slider } from '@base-ui/react/slider';
 import { Tooltip } from '@base-ui/react/tooltip';
 import { Icon, type IconName } from './icon';
-import { PixelButton, PixelCheckbox } from './core';
+import { PixelButton, PixelCheckbox, type ButtonSize, type ButtonVariant } from './core';
+import { blockedMessage, copyText, resultDuration, type CopyResult } from './copy-text';
 import { highlightCode, languageFromName, type CodeLanguage, type CodeToken } from './highlight';
 
 export function PixelCombobox({
@@ -724,6 +726,38 @@ export function PixelCard({ className = '', ...props }: ComponentProps<'div'>) {
   return <div className={`px-card ${className}`.trim()} {...props} />;
 }
 
+export type BadgeVariant = 'default' | 'success' | 'warning';
+
+export function PixelBadge({ variant = 'default', className = '', ...props }: ComponentProps<'span'> & { variant?: BadgeVariant }) {
+  return <span className={['px-badge', variant !== 'default' && variant, className].filter(Boolean).join(' ')} {...props} />;
+}
+
+export function PixelInput({ label, id, className = '', ...props }: Omit<ComponentProps<typeof Input>, 'className'> & {
+  label: ReactNode;
+  /** Extra classes for the input. */
+  className?: string;
+}) {
+  const ownId = useId();
+  const inputId = id ?? ownId;
+  return (
+    <div>
+      <label className="field-label" htmlFor={inputId}>{label}</label>
+      <Input id={inputId} className={`px-input ${className}`.trim()} {...props} />
+    </div>
+  );
+}
+
+/** A link that looks like a button. Use it to go somewhere, and PixelButton to do something. */
+export function PixelLinkButton({ variant = 'primary', size = 'md', className = '', ...props }: ComponentProps<'a'> & {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}) {
+  return <a className={['px-button', variant, size !== 'md' && size, className].filter(Boolean).join(' ')} {...props} />;
+}
+
+const noSubscription = () => () => {};
+
 export function PixelCopyButton({
   text, children = 'Copy', copiedLabel = 'Copied', fallbackRef, onClick, ...props
 }: Omit<ComponentProps<typeof PixelButton>, 'children'> & {
@@ -734,35 +768,26 @@ export function PixelCopyButton({
   /** Element to select when the browser blocks clipboard access. */
   fallbackRef?: RefObject<HTMLElement | null>;
 }) {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'blocked'>('idle');
+  const [status, setStatus] = useState<'idle' | CopyResult>('idle');
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // True in server-rendered HTML, until React hydrates it. enableCopyButtons() handles the button until then.
+  const isStatic = useSyncExternalStore(noSubscription, () => false, () => true);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   async function copy() {
-    let next: 'copied' | 'blocked' = 'copied';
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      next = 'blocked';
-      const target = fallbackRef?.current;
-      if (target) {
-        window.getSelection()?.selectAllChildren(target);
-        target.scrollIntoView({ block: 'nearest' });
-      }
-    }
-    setStatus(next);
+    setStatus(await copyText(text, fallbackRef?.current));
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setStatus('idle'), 2000);
+    timer.current = setTimeout(() => setStatus('idle'), resultDuration);
   }
 
   const copied = status === 'copied';
-  const blockedMessage = fallbackRef ? 'Copying is blocked. The text is selected instead.' : 'Copying is blocked.';
 
   return (
     <>
       <PixelButton
         {...props}
+        data-px-copy={isStatic ? text : undefined}
         onClick={(event) => {
           onClick?.(event);
           void copy();
@@ -775,7 +800,7 @@ export function PixelCopyButton({
         </span>
       </PixelButton>
       <span className="px-visually-hidden" role="status">
-        {copied ? copiedLabel : status === 'blocked' ? blockedMessage : ''}
+        {copied ? copiedLabel : status === 'blocked' ? blockedMessage(!!fallbackRef) : ''}
       </span>
     </>
   );

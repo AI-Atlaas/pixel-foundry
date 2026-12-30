@@ -24,6 +24,8 @@ import { PixelCodeBlock } from '@ai-atlaas/pixel-foundry';
 
 `command` is for a single line. It wraps at spaces, so package names stay in one piece. `block` keeps line breaks and scrolls sideways.
 
+If your page doesn't load React, the copy button needs a small script. See [Without React on the page](copy-button.md#without-react-on-the-page).
+
 ## Syntax colours
 
 The code is coloured for `tsx`, `ts`, `jsx`, `js`, `css`, `html`, `json` and `bash`. A command is coloured as `bash`. A block takes its language from the file extension in `label`, so `App.tsx` is `tsx`. If the label has no extension, set `language`. Use `text` to turn colouring off.

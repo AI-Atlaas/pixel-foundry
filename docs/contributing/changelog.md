@@ -4,6 +4,17 @@ description: Release history.
 
 # Changelog
 
+## Unreleased
+
+**Added**
+
+* `PixelBadge`, `PixelInput` and `PixelLinkButton`. Until now, badges, text inputs and links that look like buttons were only CSS classes. The classes still work.
+* `enableCopyButtons()`, from `@ai-atlaas/pixel-foundry/copy`. It makes the copy button and code block work on pages that are rendered to HTML and don't load React.
+
+**Fixed**
+
+* Disabled text fields are faded, like disabled buttons. Before, only the cursor changed. This includes the combobox, autocomplete, number field and one-time code, with their buttons.
+
 ## 0.7.1 (2026-12-28)
 
 **Fixed**

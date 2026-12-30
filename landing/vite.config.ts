@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.ur
 // Facts about the release, read from the repo when the page builds, so nothing has to be updated by
 // hand: the version from package.json (the release pull request bumps it), and the components from
 // the docs catalog. A catalog entry counts as a component when its page imports it from the package,
-// the same rule test/docs.test.mjs uses. Input and Badge, which are only CSS classes, are left out.
+// the same rule test/docs.test.mjs uses.
 function releaseFacts() {
   const { version } = JSON.parse(read('package.json')) as { version: string };
   const kinds: Record<string, string> = { Actions: 'Action', Forms: 'Input', Overlays: 'Overlay', 'Menus & navigation': 'Menu', Display: 'Display' };
